@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <title>Page d'accueil</title>
+        <link rel="stylesheet" href="../css/desktop.css" />
+        <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
+    </head>
+    <body>
+        <header>
+                <a href="index.html">
+                    <img src="../images/logo_dark.png" alt="logo en fond noir" width="25%">
+                </a>
+            <nav>
+                <a href="discussion.html">Discussion</a>
+                <a href="actualite.html">Actualité</a>
+                <a href="contact.html">Contact</a>
+                <a href="creation.html">Créé un compte</a>
+                <a href="login.html">Se connecter</a>
+            </nav>
+        </header>
+        <section id="formulaire_conexion">
+            <div id="bloc_formulaire_conexion">
+                <h1> Veuillez vous connecter </h1>
+                <form method="post" action="traitement.php"> <!-- le action il faudra le changer quand on ferra le js -->
+                    <p>
+                        <label for="nom">Votre nom</label>
+                        <input type="text" name="nom" placeholder="Email/Pseudo" />
+                    </p>
+                    <p>
+                        <label for="mdp">votre mot de passe</label>
+                        <input type="password" name="mdp" placeholder="Mot de passe" />
+                    </p>
+                    <p>
+                        <input type="submit" name="connexion" value="Connexion" />
+                    </p>
+                </form>
+            </div>
+        </section>
+        <footer>
+            <p>Fait par XXXX</p>
+            <section>
+                <nav>
+                    <a href="mentionlegale.html">Mentions légales</a>
+                    <a href="rpe.html">RPE</a>
+                </nav>
+            </section>
+        </footer>
+    </body>
+</html>

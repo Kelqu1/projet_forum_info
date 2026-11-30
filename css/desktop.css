@@ -1,0 +1,164 @@
+*{
+    margin:0;
+    padding:0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+    font-size: 70%;
+    height:100%;
+}
+
+body {
+    background-color: #F0F0F0;
+    font-family:Helvetica,Arial; 
+    font-size: 1rem;
+    min-height: 100vh;
+    position: relative;
+}
+
+header {
+    background-color: #363636;
+}
+
+#contenu {
+    background-color : #E0E0E0;
+    padding: 14px;
+}
+
+#contenu ul {
+    list-style-type: none;
+}
+
+footer { 
+    background-color: #363636;
+    color: white;
+    height: 50px;    position: fixed;
+    bottom: 0;
+}
+
+header,footer {
+    width:100%;
+    text-align: center;
+    margin:auto;
+}
+
+nav,#contenu{
+    width:100%;
+}
+
+.sujet-carte{
+    margin-bottom: 100px;
+    padding: auto;
+}
+
+.sujet-carte:hover{
+    background-color: blue;
+    color: #E0E0E0;
+}
+
+#contenu{
+    margin:auto;
+}
+
+header a{
+    color : rgb(255,255,255);
+    text-decoration: none;
+}
+
+header a:hover {
+    color:#284D9B;
+}
+
+header h1, header h2 {
+    text-align: center;
+}
+
+nav{
+    height:35px;
+    margin:auto;
+    text-align:center;
+    font-weight: bold;
+    margin-top: 14px;
+}
+
+nav a{
+    background-color: #363636;
+    display: inline-block;
+    width: 19%;
+    line-height: 35px;
+}
+
+nav a:hover{
+    background-color: #284D9B;
+    color:#FFFFFF;
+}
+
+section div{
+    display: block;
+    width:100%;
+}
+
+.forum_topic{
+    width: 100%;
+    text-align: center;
+}
+
+#contenu a{
+    color: #000000;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#contenu a:hover{
+    color:#284D9B;
+    text-decoration: underline;
+}
+
+#accueil_realisations .derniere_realisation p{
+    margin: 10px 0;
+}
+
+#accueil_realisations .derniere_realisation{
+    border-bottom: 1px solid #000000;
+    margin: 50px 20px;
+}
+
+#bloc_formulaire_conexion {
+    position: absolute;
+    inset: 0;
+    width: max-content;
+    height: max-content;
+    margin: auto;
+    text-align: center;
+}
+
+#bloc_formulaire_conexion form p {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+#bloc_formulaire_conexion form label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+th,td{
+    border: 1px solid black;
+}
+
+table{
+    border-collapse: collapse;
+}
+
+th:first-child{
+    width: 500px;
+}
+
+th:nth-child(2),th:last-child{
+    width: 200px;
+}
+
+.centre{
+    text-align: center;
+}
