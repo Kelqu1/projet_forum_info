@@ -10,11 +10,12 @@ html {
 }
 
 body {
-    background-color: #F0F0F0;
+    background-color: lightgray;
     font-family:Helvetica,Arial; 
     font-size: 1rem;
     min-height: 100vh;
     position: relative;
+    padding-bottom: 120px;
 }
 
 header {
@@ -124,13 +125,23 @@ section div{
     margin: 50px 20px;
 }
 
+#bloc_formulaire_conexion h1{
+    padding-bottom: 25px ;
+}
+
 #bloc_formulaire_conexion {
-    position: absolute;
-    inset: 0;
-    width: max-content;
-    height: max-content;
-    margin: auto;
-    text-align: center;
+    width: 100%;
+    max-width: 520px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #2b2b2e;
+    color: #ffffff;
+    border-radius: 8px;
+    text-align: left;
+}
+
+#bloc_formulaire_conexion a{
+    color: #284D9B;
 }
 
 #bloc_formulaire_conexion form p {
@@ -142,6 +153,148 @@ section div{
     display: block;
     margin-bottom: 4px;
 }
+
+#bloc_formulaire_conexion input[type="text"],
+#bloc_formulaire_conexion input[type="password"] {
+    width: 75%;
+    padding: 12px;
+    background-color: #36363a;
+    border: 1px solid #55555a;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 1.4rem;
+}
+
+#bloc_formulaire_conexion input[type="submit"] {
+    background-color: #b2c5c7;
+    color: #000000;
+    font-weight: bold;
+    font-size: 1.5rem;
+    padding: 12px 45px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+#bloc_formulaire_conexion input[type="submit"]:hover {
+    background-color: #9cb2b5;
+}
+
+#bloc_formulaire_conexion .inscription-texte {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.4rem;
+}
+
+#bloc_formulaire_conexion .bouton-groupe {
+    text-align: center;
+    margin-top: 25px;
+}
+
+
+#bloc_formulaire_inscription {
+    width: 100%;
+    max-width: 520px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #2b2b2e;
+    color: #ffffff;
+    border-radius: 8px;
+    text-align: left;
+}
+
+#bloc_formulaire_inscription .champ-groupe {
+    margin-bottom: 20px;
+}
+
+#bloc_formulaire_inscription label {
+    display: block;
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.obligatoire {
+    color: #e74c3c;
+}
+
+#bloc_formulaire_inscription .double-champ {
+    display: flex;
+    gap: 10px;
+}
+
+#bloc_formulaire_inscription input[type="text"],
+#bloc_formulaire_inscription input[type="email"],
+#bloc_formulaire_inscription input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #36363a;
+    border: 1px solid #55555a;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 1.4rem;
+}
+
+#bloc_formulaire_inscription .indication {
+    font-size: 1.25rem;
+    font-style: italic;
+    color: #cccccc;
+    margin-top: 6px;
+    line-height: 1.4;
+}
+
+#bloc_formulaire_inscription .cases-groupe p {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+#bloc_formulaire_inscription .cases-groupe label {
+    font-weight: normal;
+    font-size: 1.35rem;
+    margin-bottom: 0;
+}
+
+#bloc_formulaire_inscription .cases-groupe input[type="checkbox"] {
+    margin-top: 3px;
+    transform: scale(1.2);
+}
+
+#bloc_formulaire_inscription a {
+    color: #7ea8be;
+    text-decoration: none;
+}
+
+#bloc_formulaire_inscription a:hover {
+    text-decoration: underline;
+}
+
+#bloc_formulaire_inscription .bouton-groupe {
+    text-align: center;
+    margin-top: 25px;
+}
+
+#bloc_formulaire_inscription input[type="submit"] {
+    background-color: #b2c5c7;
+    color: #000000;
+    font-weight: bold;
+    font-size: 1.5rem;
+    padding: 12px 45px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+#bloc_formulaire_inscription input[type="submit"]:hover {
+    background-color: #9cb2b5;
+}
+
+#bloc_formulaire_inscription .connexion-texte {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.4rem;
+}   
 
 th,td{
     border: 1px solid black;

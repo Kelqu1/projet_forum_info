@@ -24,17 +24,19 @@
                 <h1> Veuillez vous connecter </h1>
                 <form method="post" action="traitement.php"> <!-- le action il faudra le changer quand on ferra le js -->
                     <p>
-                        <label for="nom">Votre nom</label>
                         <input type="text" name="nom" placeholder="Email/Pseudo" />
                     </p>
                     <p>
-                        <label for="mdp">votre mot de passe</label>
                         <input type="password" name="mdp" placeholder="Mot de passe" />
                     </p>
-                    <p>
+                    <p class="mdp-oublie">
+                        <a href="mdp_oublie.html">Mot de passe oublié ?</a> <!-- le lien html il va surement changer c'est provisoire -->
+                    </p>
+                    <p class="bouton-groupe">
                         <input type="submit" name="connexion" value="Connexion" />
                     </p>
                 </form>
+                <p class="inscription-texte"> Pas de compte ? <a href=creation.html>Inscrivez-vous</a></p>
             </div>
         </section>
         <footer>
