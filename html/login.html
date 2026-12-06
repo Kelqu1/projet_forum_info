@@ -5,15 +5,19 @@
         <title>Page d'accueil</title>
         <link rel="stylesheet" href="../css/desktop.css" />
         <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
+        <script src="../js/login.js" defer></script>
     </head>
     <body>
         <header>
                 <a href="index.html">
                     <img src="../images/logo_dark.png" alt="logo en fond noir" width="25%">
                 </a>
+                <a id="pfp" href="profil.html">
+                    <img src="../images/profil.png" alt="pdp">
+                </a>
             <nav>
-                <a href="discussion.html">Discussion</a>
-                <a href="actualite.html">Actualité</a>
+                <a href="discussion.html">Discussions</a>
+                <a href="actualite.html">Actualités</a>
                 <a href="contact.html">Contact</a>
                 <a href="creation.html">Créé un compte</a>
                 <a href="login.html">Se connecter</a>
@@ -22,7 +26,7 @@
         <section id="formulaire_conexion">
             <div id="bloc_formulaire_conexion">
                 <h1> Veuillez vous connecter </h1>
-                <form method="post" action="traitement.php"> <!-- le action il faudra le changer quand on ferra le js -->
+                <form>
                     <p>
                         <input type="text" name="nom" placeholder="Email/Pseudo" />
                     </p>

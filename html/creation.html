@@ -5,23 +5,27 @@
         <title>Créer un compte</title>
         <link rel="stylesheet" href="../css/desktop.css" />
         <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
+        <script src="../js/login.js" defer></script>
     </head>
     <body>
         <header>
             <a href="index.html">
                 <img src="../images/logo_dark.png" alt="logo en fond noir" width="25%">
             </a>
+            <a id="pfp" href="profil.html">
+                <img src="../images/profil.png" alt="pdp">
+            </a>
             <nav>
-                <a href="discussion.html">Discussion</a>
-                <a href="actualite.html">Actualité</a>
+                <a href="discussion.html">Discussions</a>
+                <a href="actualite.html">Actualités</a>
                 <a href="contact.html">Contact</a>
-                <a href="creation.html">Créer un compte</a>
+                <a href="creation.html">Créé un compte</a>
                 <a href="login.html">Se connecter</a>
             </nav>
         </header>
         <section id="formulaire_inscription">
             <div id="bloc_formulaire_inscription">
-                <form method="post" action="traitement_inscription.php"> <!-- à adapter selon ton backend/JS -->
+                <form>
                     <div class="champ-groupe">
                         <label for="pseudo"><span class="obligatoire">*</span> Pseudo :</label>
                         <input type="text" id="pseudo" name="pseudo" placeholder="Votre pseudo" 

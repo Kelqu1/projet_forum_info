@@ -18,7 +18,21 @@ body {
     padding-bottom: 120px;
 }
 
+#pfp {
+    display: none;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+}
+
+#pfp img {
+    width: 50px;
+    height: auto;
+    display: block;
+}
+
 header {
+    position: relative;
     background-color: #363636;
 }
 
@@ -75,19 +89,19 @@ header h1, header h2 {
     text-align: center;
 }
 
-nav{
-    height:35px;
-    margin:auto;
-    text-align:center;
-    font-weight: bold;
+nav {
+    display: flex;
+    justify-content: center;
+    height: 35px;
     margin-top: 14px;
+    font-weight: bold;
 }
 
-nav a{
+nav a {
     background-color: #363636;
-    display: inline-block;
-    width: 19%;
+    flex: 1;
     line-height: 35px;
+    text-align: center;
 }
 
 nav a:hover{
@@ -141,7 +155,7 @@ section div{
 }
 
 #bloc_formulaire_conexion a{
-    color: #284D9B;
+    color: #7ea8be;
 }
 
 #bloc_formulaire_conexion form p {
