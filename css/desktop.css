@@ -36,6 +36,36 @@ header {
     background-color: #363636;
 }
 
+#btn_theme {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 42px;
+    height: 42px;
+    display: inline-block;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background-color: #b2c5c7;
+    color: #1b1b1f;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#btn_theme:hover {
+    background-color: #9cb2b5;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+}
+
+#btn_theme:active {
+    transform: scale(0.95);
+}
+
 #contenu {
     background-color : #E0E0E0;
     padding: 14px;
@@ -328,4 +358,43 @@ th:nth-child(2),th:last-child{
 
 .centre{
     text-align: center;
+}
+
+/* css about the themes darkmode and lightmode*/ 
+#btn_theme.lightmode {
+    background-color: #b2c5c7;
+    color: #1b1b1f;
+}
+
+#btn_theme.darkmode {
+    background-color: #1b1b1f;
+    color: #ffffff;
+}
+
+body.lightmode {
+    background-color: lightgray;
+    color: #000000;
+}
+
+body.darkmode {
+    background-color: #1b1b1f;
+    color: #eeeeee;
+}
+
+body.darkmode #contenu {
+    background-color: #29292e;
+    color: #eeeeee;
+}
+
+body.darkmode #contenu a {
+    color: #b9d8e6;
+}
+
+body.darkmode #contenu a:hover {
+    color: #ffffff;
+}
+
+body.darkmode th,
+body.darkmode td {
+    border-color: #aaaaaa;
 }
