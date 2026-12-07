@@ -1,24 +1,34 @@
 const btn_theme = document.getElementById("btn_theme");
+
+list_elements_to_change= [btn_theme,body]
+
 let current_theme = "lightmode";
-btn_theme.classList.add("lightmode");
-document.body.classList.add("lightmode");
+
+for (const element in list_elements_to_change) {
+    element.body.classList.add("lightmode");
+};
+
 btn_theme.textContent = "🌙";
 
 function change_theme() {
     if (current_theme === "lightmode") {
+
         current_theme = "darkmode";
-        btn_theme.classList.remove("lightmode");
-        btn_theme.classList.add("darkmode");
-        document.body.classList.remove("lightmode");
-        document.body.classList.add("darkmode");
         btn_theme.textContent = "☀️";
+
+        for (const element in list_elements_to_change) {
+            element.classList.remove("lightmode");
+            element.classList.add("darkmode");
+        };
+
     } else {
-        current_theme = "lightmode";
-        btn_theme.classList.remove("darkmode");
-        btn_theme.classList.add("lightmode");
-        document.body.classList.remove("darkmode");
-        document.body.classList.add("lightmode");
         btn_theme.textContent = "🌙";
+        current_theme = "lightmode";
+
+        for (const element in list_elements_to_change) {
+            element.classList.remove("darkmode");
+            element.classList.add("lightmode");
+        };
     }
 }
 

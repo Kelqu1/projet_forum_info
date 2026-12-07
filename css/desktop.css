@@ -68,7 +68,6 @@ header {
 
 #contenu {
     background-color : #E0E0E0;
-    padding: 14px;
 }
 
 #contenu ul {
@@ -338,22 +337,6 @@ section div{
     text-align: center;
     margin-top: 20px;
     font-size: 1.4rem;
-}   
-
-th,td{
-    border: 1px solid black;
-}
-
-table{
-    border-collapse: collapse;
-}
-
-th:first-child{
-    width: 500px;
-}
-
-th:nth-child(2),th:last-child{
-    width: 200px;
 }
 
 .centre{
@@ -392,9 +375,4 @@ body.darkmode #contenu a {
 
 body.darkmode #contenu a:hover {
     color: #ffffff;
-}
-
-body.darkmode th,
-body.darkmode td {
-    border-color: #aaaaaa;
 }
