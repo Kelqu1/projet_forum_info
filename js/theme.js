@@ -7,19 +7,20 @@ $elements_to_change.addClass("lightmode");
 
 function change_theme() {
     if (current_theme === "lightmode") {
-        $("#btn_theme").text("☀️");
+
         current_theme = "darkmode";
 
+        $("#btn_theme").attr("aria-checked", "true");
         $elements_to_change.removeClass("lightmode");
         $elements_to_change.addClass("darkmode");
 
     } else {
-        $("#btn_theme").text("🌙");
         current_theme = "lightmode";
 
+        $("#btn_theme").attr("aria-checked", "false");
         $elements_to_change.removeClass("darkmode");
         $elements_to_change.addClass("lightmode");
     }
 }
 
-btn_theme.addEventListener("click", change_theme);
+$("#btn_theme").on("click", change_theme);
