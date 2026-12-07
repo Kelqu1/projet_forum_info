@@ -1,6 +1,6 @@
 
 let current_theme = "lightmode";
-const $elements_to_change = $("#btn_theme,body,footer")
+const $elements_to_change = $("#btn_theme,body")
 
 $("#btn_theme").textContent = "🌙";
 $elements_to_change.addClass("lightmode");
