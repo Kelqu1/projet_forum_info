@@ -493,3 +493,163 @@ body.darkmode #contenu a:hover {
 #btn-deconnexion:active {
     transform: scale(0.95);
 }
+
+#modification,
+#personalisation {
+    margin-bottom: 10px;
+    margin: 3px;
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background-color: grey;
+    color: #1b1b1f;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#modification:hover,
+#personalisation:hover {
+    background-color: #9cb2b5;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+}
+
+#modification:active,
+#personalisation:active {
+    transform: scale(0.95);
+}
+
+#banniere h1 {
+    padding-bottom: 10px;
+}
+
+/* Conteneur principal centré */
+#conteneur_modif_profil {
+    width: 90%;
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+#conteneur_modif_profil > h1 {
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+    color: #1b1b1f;
+}
+
+body.darkmode #conteneur_modif_profil > h1 {
+    color: #eeeeee;
+}
+
+/* Bloc catégorie avec espacement entre chaque bloc */
+.carte_categorie {
+    background-color: #2b2b2e;
+    color: #ffffff;
+    border-radius: 6px;
+    margin-bottom: 30px; /* Espace bien visible entre les blocs */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+/* En-tête de catégorie */
+.carte_entete {
+    background-color: #242427;
+    padding: 14px 20px;
+    border-bottom: 1px solid #44444a;
+}
+
+.carte_entete h2 {
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0;
+}
+
+/* Corps de la catégorie */
+.carte_corps {
+    padding: 5px 20px;
+}
+
+/* Lignes du formulaire séparées par des pointillés */
+.ligne_param {
+    display: flex;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px dashed #44444a;
+}
+
+.ligne_param:last-child {
+    border-bottom: none;
+}
+
+/* Labels à gauche */
+.ligne_param label {
+    width: 210px;
+    flex-shrink: 0;
+    text-align: right;
+    padding-right: 20px;
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: #dddddd;
+}
+
+/* Champs à droite */
+.champ_param {
+    flex: 1;
+}
+
+.champ_param input {
+    width: 100%;
+    max-width: 450px;
+    padding: 10px 12px;
+    background-color: #36363a;
+    border: 1px solid #55555a;
+    border-radius: 5px;
+    color: #ffffff;
+    font-size: 1.35rem;
+    box-sizing: border-box;
+}
+
+.champ_param input:focus {
+    outline: none;
+    border-color: #7ea8be;
+}
+
+/* Lien de suppression */
+.lien_suppression {
+    color: #7ea8be;
+    font-size: 1.4rem;
+    text-decoration: none;
+    padding: 4px 0;
+}
+
+.lien_suppression:hover {
+    color: #9cb2b5;
+    text-decoration: underline;
+}
+
+/* Bouton Valider */
+#valider_profil {
+    background-color: #b2c5c7;
+    color: #000000;
+    font-weight: bold;
+    font-size: 1.5rem;
+    padding: 12px 50px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.2s ease;
+}
+
+#valider_profil:hover {
+    background-color: #9cb2b5;
+}
