@@ -1,34 +1,24 @@
-const btn_theme = document.getElementById("btn_theme");
-
-list_elements_to_change= [btn_theme,body]
 
 let current_theme = "lightmode";
+const $elements_to_change = $("#btn_theme,body,footer")
 
-for (const element in list_elements_to_change) {
-    element.body.classList.add("lightmode");
-};
-
-btn_theme.textContent = "🌙";
+$("#btn_theme").textContent = "🌙";
+$elements_to_change.addClass("lightmode");
 
 function change_theme() {
     if (current_theme === "lightmode") {
-
+        $("#btn_theme").text("☀️");
         current_theme = "darkmode";
-        btn_theme.textContent = "☀️";
 
-        for (const element in list_elements_to_change) {
-            element.classList.remove("lightmode");
-            element.classList.add("darkmode");
-        };
+        $elements_to_change.removeClass("lightmode");
+        $elements_to_change.addClass("darkmode");
 
     } else {
-        btn_theme.textContent = "🌙";
+        $("#btn_theme").text("🌙");
         current_theme = "lightmode";
 
-        for (const element in list_elements_to_change) {
-            element.classList.remove("darkmode");
-            element.classList.add("lightmode");
-        };
+        $elements_to_change.removeClass("darkmode");
+        $elements_to_change.addClass("lightmode");
     }
 }
 
