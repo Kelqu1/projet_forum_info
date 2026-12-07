@@ -11,12 +11,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (utilisateurConnecte) {
         if (pfp) pfp.style.display = "block";
+        if (logoutBtn) logoutBtn.style.display = "inline-block"; // Affiche le bouton
         if (lienCreation) lienCreation.style.display = "none";
         if (lienLogin) lienLogin.style.display = "none";
-    } else {
-        if (pfp) pfp.style.display = "none";
-        if (lienCreation) lienCreation.style.display = "block";
-        if (lienLogin) lienLogin.style.display = "block";
+    }  
+    else {
+    if (pfp) pfp.style.display = "none";
+    if (logoutBtn) logoutBtn.style.display = "none"; // Cache le bouton
+    if (lienCreation) lienCreation.style.display = "block";
+    if (lienLogin) lienLogin.style.display = "block";
     }
 
     if (registerForm) {

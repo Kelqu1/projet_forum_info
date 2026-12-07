@@ -21,14 +21,22 @@ body {
 #pfp {
     display: none;
     position: absolute;
-    top: 15px;
-    right: 20px;
+    top: 12px;
+    right: 70px;
 }
 
 #pfp img {
     width: 50px;
     height: auto;
     display: block;
+}
+
+#pfp img:hover {
+    transform: translateY(-2px);
+}
+
+#pfp img:active {
+    transform: scale(0.95);
 }
 
 header {
@@ -375,4 +383,113 @@ body.darkmode #contenu a {
 
 body.darkmode #contenu a:hover {
     color: #ffffff;
+}
+
+#banniere {
+    background-color: #525aab;
+    color: #000000;
+    font-weight: bold;
+    font-size: 1.5rem;
+    padding: 12px 45px;
+    border: none;
+    border-radius: 25px;
+    margin-left: 10%;
+    margin-right: 10%;
+    margin-top: 1%;
+}
+
+.profil_basic {
+    background-color: #525aab;
+    color: #000000;
+    font-weight: bold;
+    font-size: 1.5rem;
+    padding: 12px 45px;
+    border: none;
+    border-radius: 25px;
+    margin-left: 10%;
+    margin-right: 10%;
+    margin-top: 1%;
+    padding-bottom: 2%;
+}
+
+.profil_info_header {
+    margin-bottom: 1.25rem;
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+}
+
+.profil_info_body {
+    padding: 0.93rem;
+    background-color: #343a76;
+    border-radius: 0.75rem;
+}
+
+.display_line_info {
+    margin-bottom: 0.31rem;
+    list-style-type: none;
+    padding: 0;
+}
+
+.display-line-lib li {
+    padding: 0;
+    line-height: 1em;
+    display: flex;
+}
+
+.info_base {
+    width: 8.125rem;
+    font-weight: 700;
+    display: inline-block;
+    text-align: left;
+    vertical-align: top;
+    font-size: 1.5rem;
+    line-height: 1em;
+    padding: 0.4375rem 0;
+}
+
+.info_utilisateur {
+    word-wrap: break-word;
+    display: inline-block;
+    vertical-align: top;
+    margin-left: 0.9375rem;
+    font-size: 1.5rem;
+    line-height: 1em;
+    padding: 0.4375rem 0;
+}
+
+.profil_info_header h2 {
+    padding-bottom: 10px;
+}
+
+#btn-deconnexion {
+    position: absolute;
+    top: 70px;
+    right: 15px;
+    width: 42px;
+    height: 42px;
+    display: inline-block;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background-color: grey;
+    color: #1b1b1f;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#btn-deconnexion:hover {
+    background-color: #9cb2b5;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+}
+
+#btn-deconnexion:active {
+    transform: scale(0.95);
 }
