@@ -1,0 +1,89 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <title>Page d'accueil</title>
+        <link rel="stylesheet" href="{% static 'css/desktop.css' %}" />
+        <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="{% static 'js/login.js' %}" defer></script>
+        <script src="{% static 'js/theme.js' %}" defer></script>
+        <script src="{% static 'js/decoration.js' %}" defer></script>
+    </head>
+    <body>
+        <header>
+                <a href="{% url 'index' %}">
+                    <img src="{% static 'images/logo_dark.png' %}" alt="logo en fond noir" width="25%">
+                </a>
+                <button id="btn_theme" role="switch" aria-checked="false" aria-label="darkmode"></button>
+                <a id="pfp" href="{% url 'profil' %}">
+                    <img src="{% static 'images/profil.png' %}" alt="pdp">
+                </a>
+                <button id="btn-deconnexion">⏻</button>
+            <nav>
+                <a href="#">Discussions</a> <!-- # = discussion.html-->
+                <a href="#">Actualités</a> <!-- # = actualite.html-->
+                <a href="{% url 'contact' %}">Contact</a>
+                <a href="{% url 'creation' %}">Créé un compte</a>
+                <a href="{% url 'login' %}">Se connecter</a>
+            </nav>
+        </header>
+        <div id="conteneur_modif_profil">
+            <h1>Modifier le profil</h1>
+            <form action="{% url 'modification' %}" method="POST">
+                {% csrf_token %}
+                <div class="carte_categorie">
+                    <div class="carte_entete">
+                        <h2>INFOS DU COMPTE</h2>
+                    </div>
+                    <div class="carte_corps">
+                        <div class="ligne_param">
+                            <label for="pseudo">Pseudo :</label>
+                            <div class="champ_param">
+                                <input type="text" id="pseudo" name="pseudo" placeholder="Nouveau pseudo">
+                            </div>
+                        </div>
+                        <div class="ligne_param">
+                            <label for="email">Adresse e-mail :</label>
+                            <div class="champ_param">
+                                <input type="email" id="email" name="email" placeholder="Nouvelle adresse e-mail">
+                            </div>
+                        </div>
+                        <div class="ligne_param">
+                            <label for="mdp">Nouveau mot de passe :</label>
+                            <div class="champ_param">
+                                <input type="password" id="mdp" name="mdp" placeholder="Laisser vide pour ne pas changer">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carte_categorie">
+                    <div class="carte_entete">
+                        <h2>SUPPRESSION DÉFINITIVE DU COMPTE</h2>
+                    </div>
+                    <div class="carte_corps">
+                        <div class="ligne_param">
+                            <p>
+                                A implémenter directement dans django pour supprimer le compte
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="centre">
+                    <button id="valider_profil" type="submit">Valider</button>
+                </div>
+            </form>
+        </div>
+        <footer>
+            <p>Fait par XXXX</p>
+            <section>
+                <nav>
+                    <a href="#">Mentions légales</a> <!-- # = mentionlegale.html-->
+                    <a href="#">RPE</a> <!-- # = rpe.html-->
+                </nav>
+            </section>
+        </footer>
+    </body>
+</html>
