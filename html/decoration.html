@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <title>Page d'accueil</title>
+        <link rel="stylesheet" href="../css/desktop.css" />
+        <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="../js/login.js" defer></script>
+        <script src="../js/theme.js" defer></script>
+    </head>
+    <body>
+        <header>
+                <a href="index.html">
+                    <img src="../images/logo_dark.png" alt="logo en fond noir" width="25%">
+                </a>
+                <button id="btn_theme" role="switch" aria-checked="false" aria-label="darkmode"></button>
+                <a id="pfp" href="profil.html">
+                    <img src="../images/profil.png" alt="pdp">
+                </a>
+                <button id="btn-deconnexion">⏻</button>
+            <nav>
+                <a href="discussion.html">Discussions</a>
+                <a href="actualite.html">Actualités</a>
+                <a href="contact.html">Contact</a>
+                <a href="creation.html">Créé un compte</a>
+                <a href="login.html">Se connecter</a>
+            </nav>
+        </header>
+        <div id="conteneur_modif_profil">
+            <h1>Modifier le profil</h1>
+            <form action="modifier_profil.php" method="POST">
+                <div class="carte_categorie">
+                    <div class="carte_entete">
+                        <h2>INFOS DU COMPTE</h2>
+                    </div>
+                    <div class="carte_corps">
+                        <div class="ligne_param">
+                            <label for="pseudo">Pseudo :</label>
+                            <div class="champ_param">
+                                <input type="text" id="pseudo" name="pseudo" placeholder="Nouveau pseudo">
+                            </div>
+                        </div>
+                        <div class="ligne_param">
+                            <label for="email">Adresse e-mail :</label>
+                            <div class="champ_param">
+                                <input type="email" id="email" name="email" placeholder="Nouvelle adresse e-mail">
+                            </div>
+                        </div>
+                        <div class="ligne_param">
+                            <label for="mdp">Nouveau mot de passe :</label>
+                            <div class="champ_param">
+                                <input type="password" id="mdp" name="mdp" placeholder="Laisser vide pour ne pas changer">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carte_categorie">
+                    <div class="carte_entete">
+                        <h2>SUPPRESSION DÉFINITIVE DU COMPTE</h2>
+                    </div>
+                    <div class="carte_corps">
+                        <div class="ligne_param">
+                            <a href="test.php" class="lien_suppression" onclick="return confirm('Si vous continuez cela entrainera à la suppression du compte de manière définitive !')">
+                                Supprimer le compte : "nom du compte"
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="centre">
+                    <button id="valider_profil" type="submit">Valider</button>
+                </div>
+            </form>
+        </div>
+        <footer>
+            <p>Fait par XXXX</p>
+            <section>
+                <nav>
+                    <a href="mentionlegale.html">Mentions légales</a>
+                    <a href="rpe.html">RPE</a>
+                </nav>
+            </section>
+        </footer>
+    </body>
+</html>
