@@ -197,11 +197,13 @@ section div{
     margin: 50px 20px;
 }
 
-#bloc_formulaire_conexion h1{
+#bloc_formulaire_conexion h1, 
+#bloc_formulaire_contact h1{
     padding-bottom: 25px ;
 }
 
-#bloc_formulaire_conexion {
+#bloc_formulaire_conexion,
+#bloc_formulaire_contact {
     width: 100%;
     max-width: 520px;
     margin: 40px auto;
@@ -216,18 +218,19 @@ section div{
     color: #7ea8be;
 }
 
-#bloc_formulaire_conexion form p {
+#bloc_formulaire_conexion form,
+#bloc_formulaire_contact form{
     font-size: 15px;
     margin-bottom: 12px;
 }
 
-#bloc_formulaire_conexion form label {
+#bloc_formulaire_conexion form label,
+#bloc_formulaire_contact form label{
     display: block;
     margin-bottom: 4px;
 }
 
-#bloc_formulaire_conexion input[type="text"],
-#bloc_formulaire_conexion input[type="password"] {
+#bloc_formulaire_conexion input[type="text"],#bloc_formulaire_conexion input[type="password"] {
     width: 75%;
     padding: 12px;
     background-color: #36363a;
@@ -237,7 +240,24 @@ section div{
     font-size: 1.4rem;
 }
 
-#bloc_formulaire_conexion input[type="submit"] {
+#bloc_formulaire_contact input[type="text"],
+#bloc_formulaire_contact input[type="email"],
+#bloc_formulaire_contact textarea {
+    width: 75%;
+    padding: 12px;
+
+    background-color: #36363a;
+    border: 1px solid #55555a;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 1.4rem;
+}
+
+#bloc_formulaire_contact textarea {
+    resize: vertical;
+}
+
+#bloc_formulaire_conexion input[type="submit"],#bloc_formulaire_contact input[type="submit"]{
     background-color: #b2c5c7;
     color: #000000;
     font-weight: bold;
@@ -248,7 +268,8 @@ section div{
     cursor: pointer;
 }
 
-#bloc_formulaire_conexion input[type="submit"]:hover {
+#bloc_formulaire_conexion input[type="submit"]:hover,
+#bloc_formulaire_contact input[type="submit"]:hover{
     background-color: #9cb2b5;
 }
 
@@ -262,7 +283,6 @@ section div{
     text-align: center;
     margin-top: 25px;
 }
-
 
 #bloc_formulaire_inscription {
     width: 100%;
@@ -362,7 +382,7 @@ section div{
     background-color: #9cb2b5;
 }
 
-#bloc_formulaire_inscription .connexion-texte {
+#bloc_formulaire_inscription .connexion-texte  {
     text-align: center;
     margin-top: 20px;
     font-size: 1.4rem;
