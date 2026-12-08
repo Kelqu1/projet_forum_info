@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <title>Page d'accueil</title>
+        <link rel="stylesheet" href="../css/desktop.css" />
+        <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="../js/login.js" defer></script>
+        <script src="../js/theme.js" defer></script>
+    </head>
+    <body>
+        <header>
+                <a href="index.html">
+                    <img src="../images/logo_dark.png" alt="logo en fond noir" width="25%">
+                </a>
+                <button id="btn_theme" role="switch" aria-checked="false" aria-label="darkmode"></button>
+                <a id="pfp" href="profil.html">
+                    <img src="../images/profil.png" alt="pdp">
+                </a>
+                <button id="btn-deconnexion">⏻</button>
+            <nav>
+                <a href="discussion.html">Discussions</a>
+                <a href="actualite.html">Actualités</a>
+                <a href="contact.html">Contact</a>
+                <a href="creation.html">Créé un compte</a>
+                <a href="login.html">Se connecter</a>
+            </nav>
+        </header>
+        <section id="formulaire_contact">
+            <div id="bloc_formulaire_contact">
+                <h1> Formulaire de contact :</h1>
+                <form>
+                    <p>
+                        <label for="object_contact">Objet :</label>
+                        <input type="text" id="object_contact" name="object_contact" placeholder="Objet" />
+                    </p>
+                    <p>
+                        <label for="text_contact">Votre message :</label>
+                        <textarea id="text_contact" name="text_contact" rows="12" cols="35" placeholder="Votre message"></textarea>
+                    </p>
+                    <p>
+                        <label for="user_email">Adresse e-mail :</label>
+                        <input type="email" id="user_email" name="user_email" placeholder="user123@mail.com" />
+                    </p>
+                    <p>
+                        <label for="user_pseudo">Votre Pseudo :</label>
+                        <input type="text" id="user_pseudo" name="user_pseudo" placeholder="Votre pseudo" />
+                    </p>
+                    <p>
+                        <input type="submit" name="envoie" value="envoyer" />
+                    </p>
+                </form>
+            </div>
+        </section>
+        <footer>
+            <p>Fait par XXXX</p>
+            <section>
+                <nav>
+                    <a href="mentionlegale.html">Mentions légales</a>
+                    <a href="rpe.html">RPE</a>
+                </nav>
+            </section>
+        </footer>
+    </body>
+</html>
