@@ -8,6 +8,7 @@
         <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
         <script src="../js/login.js" defer></script>
         <script src="../js/theme.js" defer></script>
+        <script src="../js/decoration.js" defer></script>
     </head>
     <body>
         <header>
@@ -27,50 +28,23 @@
                 <a href="login.html">Se connecter</a>
             </nav>
         </header>
-        <div id="conteneur_modif_profil">
-            <h1>Modifier le profil</h1>
-            <form action="modifier_profil.php" method="POST">
-                <div class="carte_categorie">
-                    <div class="carte_entete">
-                        <h2>INFOS DU COMPTE</h2>
-                    </div>
-                    <div class="carte_corps">
-                        <div class="ligne_param">
-                            <label for="pseudo">Pseudo :</label>
-                            <div class="champ_param">
-                                <input type="text" id="pseudo" name="pseudo" placeholder="Nouveau pseudo">
-                            </div>
-                        </div>
-                        <div class="ligne_param">
-                            <label for="email">Adresse e-mail :</label>
-                            <div class="champ_param">
-                                <input type="email" id="email" name="email" placeholder="Nouvelle adresse e-mail">
-                            </div>
-                        </div>
-                        <div class="ligne_param">
-                            <label for="mdp">Nouveau mot de passe :</label>
-                            <div class="champ_param">
-                                <input type="password" id="mdp" name="mdp" placeholder="Laisser vide pour ne pas changer">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="carte_categorie">
-                    <div class="carte_entete">
-                        <h2>SUPPRESSION DÉFINITIVE DU COMPTE</h2>
-                    </div>
-                    <div class="carte_corps">
-                        <div class="ligne_param">
-                            <a href="test.php" class="lien_suppression" onclick="return confirm('Si vous continuez cela entrainera à la suppression du compte de manière définitive !')">
-                                Supprimer le compte : "nom du compte"
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="centre">
-                    <button id="valider_profil" type="submit">Valider</button>
-                </div>
-            </form>
+        <div id="conteneur_personnalisation">
+            <a href="profil.html" id="lien_retour">&larr; Le profil</a>
+
+            <div class="centre">
+                <button type="button" id="sauvegarder_theme">Sauvegarder le thème</button>
+            </div>
+
+            <h2>Choisir une palette de couleurs</h2>
+
+            <div id="liste_palettes">
+                <button type="button" class="palette active" data-couleur="#525aab" style="background-color: #525aab;"></button>
+                <button type="button" class="palette" data-couleur="#d96b27" style="background-color: #d96b27;"></button>
+                <button type="button" class="palette" data-couleur="#284D9B" style="background-color: #284D9B;"></button>
+                <button type="button" class="palette" data-couleur="#27ae60" style="background-color: #27ae60;"></button>
+                <button type="button" class="palette" data-couleur="#c0392b" style="background-color: #c0392b;"></button>
+                <button type="button" class="palette" data-couleur="#8e44ad" style="background-color: #8e44ad;"></button>
+            </div>
         </div>
         <footer>
             <p>Fait par XXXX</p>
