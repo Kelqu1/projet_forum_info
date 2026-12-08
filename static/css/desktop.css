@@ -422,6 +422,23 @@ body.darkmode #contenu a:hover {
 
 /*fin css darkmode et lightmode */
 
+/*accessiblité clavier*/
+
+a:focus-visible ,input:focus-visible, button:focus-visible{ outline: 3px solid #1a73e8; outline-offset: 2px; z-index: 1;}
+
+.logo {
+    display: block;
+    width: 25%;
+    margin: 0 auto;
+}
+
+.logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* fin accessibilite clavier*/
 #banniere {
     background-color: #525aab;
     color: #000000;
