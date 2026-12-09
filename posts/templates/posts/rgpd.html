@@ -1,0 +1,61 @@
+{% extends "posts/base.html" %}
+
+{% block title %}Page d'accueil{% endblock %}
+
+{% block content %}
+<section id="contenu">
+    <h1>Politique de confidentialité (RGPD)</h1>
+
+    <h2>Responsable du traitement</h2>
+    <p>
+        XX, étudiants à [Nom de l'établissement], dans le cadre d'un projet pédagogique.<br>
+        Contact : <a href="{% url 'contact' %}">page de contact</a>
+    </p>
+
+    <h2>Données collectées</h2>
+    <ul>
+        <li>Données de compte : pseudo, adresse e-mail, mot de passe (stocké chiffré)</li>
+        <li>Contenus publiés : messages, sujets et réponses sur le forum</li>
+        <li>Données techniques : cookie de session nécessaire à la connexion</li>
+    </ul>
+
+    <h2>Finalités</h2>
+    <p>
+        Ces données servent uniquement à créer et gérer ton compte, permettre
+        l'utilisation du forum et assurer la sécurité du site. Elles ne sont ni
+        vendues, ni cédées à des tiers, ni utilisées à des fins publicitaires.
+    </p>
+
+    <h2>Base légale</h2>
+    <p>
+        Le traitement repose sur ton consentement (création du compte) et sur
+        l'intérêt légitime des éditeurs à faire fonctionner le forum.
+    </p>
+
+    <h2>Durée de conservation</h2>
+    <p>
+        Les données du compte sont conservées tant que le compte existe.
+        En cas de suppression du compte, elles sont effacées dans un délai
+        de [30 jours]. Ce site étant un projet pédagogique, l'ensemble des
+        données sera supprimé à la fin du projet.
+    </p>
+
+    <h2>Tes droits</h2>
+    <p>
+        Conformément au RGPD, tu disposes d'un droit d'accès, de rectification,
+        d'effacement, de limitation, d'opposition et de portabilité de tes données.
+        Pour l'exercer, passe par la <a href="{% url 'contact' %}">page de contact</a>.
+        Tu peux aussi introduire une réclamation auprès de la CNIL
+        (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).
+    </p>
+
+    <h2>Cookies</h2>
+    <p>
+        Le site utilise uniquement des cookies strictement nécessaires
+        (session, authentification, préférence de thème clair/sombre).
+        Ils ne nécessitent pas de consentement.
+    </p>
+
+    <p><small>Dernière mise à jour : [date]</small></p>
+</section>
+{% endblock %}

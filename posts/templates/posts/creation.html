@@ -1,85 +1,49 @@
-{% load static %}
+{% extends "posts/base.html" %}
 
-<!DOCTYPE html>
-<html lang="fr">
-    <head>
-        <meta charset="utf-8" />
-        <title>Page d'accueil</title>
-        <link rel="stylesheet" href="{% static 'css/desktop.css' %}" />
-        <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
-        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-        <script src="{% static 'js/login.js' %}" defer></script>
-        <script src="{% static 'js/theme.js' %}" defer></script>
-    </head>
-    <body>
-        <header>
-                <a class="logo" href="{% url 'index' %}">
-                    <img src="{% static 'images/logo_dark.png' %}" alt="logo en fond noir">
-                </a>
-                <button id="btn_theme" role="switch" aria-checked="false" aria-label="darkmode"></button>
-                <a id="pfp" href="{% url 'profil' %}">
-                    <img src="{% static 'images/profil.png' %}" alt="pdp">
-                </a>
-                <button id="btn-deconnexion">⏻</button>
-            <nav>
-                <a href="#">Discussions</a> <!-- # = discussion.html-->
-                <a href="#">Actualités</a> <!-- # = actualite.html-->
-                <a href="{% url 'contact' %}">Contact</a>
-                <a href="{% url 'creation' %}">Créé un compte</a>
-                <a href="{% url 'login' %}">Se connecter</a>
-            </nav>
-        </header>
-        <section id="formulaire_inscription">
-            <div id="bloc_formulaire_inscription">
-                <form>
-                    <div class="champ-groupe">
-                        <label for="pseudo"><span class="obligatoire">*</span> Pseudo :</label>
-                        <input type="text" id="pseudo" name="pseudo" placeholder="Votre pseudo" 
-                               pattern="[a-zA-Z0-9\-_\[\]]{3,15}" required />
-                        <p class="indication">
-                            Votre pseudo doit contenir 3 à 15 caractères alphanumériques. Autres caractères acceptés : - _ [ ]
-                        </p>
-                    </div>
-                    <div class="champ-groupe">
-                        <label for="email"><span class="obligatoire">*</span> Adresse e-mail :</label>
-                        <div class="double-champ">
-                            <input type="email" id="email" name="email" placeholder="Votre adresse e-mail" required />
-                            <input type="email" id="email_confirm" name="email_confirm" placeholder="Confirmez votre adresse" required />
-                        </div>
-                    </div>
-                    <div class="champ-groupe">
-                        <label for="mdp"><span class="obligatoire">*</span> Mot de passe :</label>
-                        <div class="double-champ">
-                            <input type="password" id="mdp" name="mdp" placeholder="Votre mot de passe" 
-                                   minlength="8" required />
-                            <input type="password" id="mdp_confirm" name="mdp_confirm" placeholder="Confirmez votre mot de passe" 
-                                   minlength="8" required />
-                        </div>
-                        <p class="indication">
-                            Votre mot de passe doit contenir au moins 8 caractères, 1 chiffre, 1 minuscule, 1 majuscule et 1 caractère spécial.
-                        </p>
-                    </div>
-                    <div class="cases-groupe">
-                        <p>
-                            <input type="checkbox" id="cgu" name="cgu" required />
-                            <label for="cgu"><span class="obligatoire">*</span> J'ai lu et j'accepte <a href="#">les conditions générales d'utilisation</a>.</label>  <!-- # = cgu.html-->
-                        </p>
-                    </div>
-                    <div class="bouton-groupe">
-                        <input type="submit" name="inscription" value="Confirmer" />
-                    </div>
-                </form>
-                <p class="connexion-texte">Déjà un compte ? <a href="{% url 'login' %}">Connectez-vous</a></p>
+{% block title %}Page d'accueil{% endblock %}
+
+{% block content %}
+<section id="formulaire_inscription">
+    <div id="bloc_formulaire_inscription">
+        <form>
+            <div class="champ-groupe">
+                <label for="pseudo"><span class="obligatoire">*</span> Pseudo :</label>
+                <input type="text" id="pseudo" name="pseudo" placeholder="Votre pseudo" 
+                        pattern="[a-zA-Z0-9\-_\[\]]{3,15}" required />
+                <p class="indication">
+                    Votre pseudo doit contenir 3 à 15 caractères alphanumériques. Autres caractères acceptés : - _ [ ]
+                </p>
             </div>
-        </section>
-        <footer>
-            <p>Fait par XXXX</p>
-            <section>
-                <nav>
-                    <a href="#">Mentions légales</a> <!-- # = mentionlegale.html-->
-                    <a href="#">RPE</a> <!-- # = rpe.html-->
-                </nav>
-            </section>
-        </footer>
-    </body>
-</html>
+            <div class="champ-groupe">
+                <label for="email"><span class="obligatoire">*</span> Adresse e-mail :</label>
+                <div class="double-champ">
+                    <input type="email" id="email" name="email" placeholder="Votre adresse e-mail" required />
+                    <input type="email" id="email_confirm" name="email_confirm" placeholder="Confirmez votre adresse" required />
+                </div>
+            </div>
+            <div class="champ-groupe">
+                <label for="mdp"><span class="obligatoire">*</span> Mot de passe :</label>
+                <div class="double-champ">
+                    <input type="password" id="mdp" name="mdp" placeholder="Votre mot de passe" 
+                            minlength="8" required />
+                    <input type="password" id="mdp_confirm" name="mdp_confirm" placeholder="Confirmez votre mot de passe" 
+                            minlength="8" required />
+                </div>
+                <p class="indication">
+                    Votre mot de passe doit contenir au moins 8 caractères, 1 chiffre, 1 minuscule, 1 majuscule et 1 caractère spécial.
+                </p>
+            </div>
+            <div class="cases-groupe">
+                <p>
+                    <input type="checkbox" id="cgu" name="cgu" required />
+                    <label for="cgu"><span class="obligatoire">*</span> J'ai lu et j'accepte <a href="#">les conditions générales d'utilisation</a>.</label>  <!-- # = cgu.html-->
+                </p>
+            </div>
+            <div class="bouton-groupe">
+                <input type="submit" name="inscription" value="Confirmer" />
+            </div>
+        </form>
+        <p class="connexion-texte">Déjà un compte ? <a href="{% url 'login' %}">Connectez-vous</a></p>
+    </div>
+</section>
+{% endblock %}

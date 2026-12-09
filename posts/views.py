@@ -21,3 +21,9 @@ def modification(request):
 
 def profil(request):
     return render(request, 'posts/profil.html')
+
+def rgpd(request):
+    return render(request, 'posts/rgpd.html')
+
+def mentions_legales(request):
+    return render(request, 'posts/mentions_legales.html')

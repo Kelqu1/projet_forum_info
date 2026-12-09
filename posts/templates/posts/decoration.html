@@ -1,61 +1,24 @@
-{% load static %}
+{% extends "posts/base.html" %}
 
-<!DOCTYPE html>
-<html lang="fr">
-    <head>
-        <meta charset="utf-8" />
-        <title>Page d'accueil</title>
-        <link rel="stylesheet" href="{% static 'css/desktop.css' %}" />
-        <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
-        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-        <script src="{% static 'js/login.js' %}" defer></script>
-        <script src="{% static 'js/theme.js' %}" defer></script>
-        <script src="{% static 'js/decoration.js' %}" defer></script>
-    </head>
-    <body>
-        <header>
-                <a class="logo" href="{% url 'index' %}">
-                    <img src="{% static 'images/logo_dark.png' %}" alt="logo en fond noir">
-                </a>
-                <button id="btn_theme" role="switch" aria-checked="false" aria-label="darkmode"></button>
-                <a id="pfp" href="{% url 'profil' %}">
-                    <img src="{% static 'images/profil.png' %}" alt="pdp">
-                </a>
-                <button id="btn-deconnexion">⏻</button>
-            <nav>
-                <a href="#">Discussions</a> <!-- # = discussion.html-->
-                <a href="#">Actualités</a> <!-- # = actualite.html-->
-                <a href="{% url 'contact' %}">Contact</a>
-                <a href="{% url 'creation' %}">Créé un compte</a>
-                <a href="{% url 'login' %}">Se connecter</a>
-            </nav>
-        </header>
-        <div id="conteneur_personnalisation">
-            <a href="{% url 'profil' %}" id="lien_retour">&larr; Le profil</a>
+{% block title %}Page d'accueil{% endblock %}
 
-            <div class="centre">
-                <button type="button" id="sauvegarder_theme">Sauvegarder le thème</button>
-            </div>
+{% block content %}
+<div id="conteneur_personnalisation">
+    <a href="{% url 'profil' %}" id="lien_retour">&larr; Le profil</a>
 
-            <h2>Choisir une palette de couleurs</h2>
+    <div class="centre">
+        <button type="button" id="sauvegarder_theme">Sauvegarder le thème</button>
+    </div>
 
-            <div id="liste_palettes">
-                <button type="button" class="palette active" data-couleur="#525aab" style="background-color: #525aab;"></button>
-                <button type="button" class="palette" data-couleur="#d96b27" style="background-color: #d96b27;"></button>
-                <button type="button" class="palette" data-couleur="#284D9B" style="background-color: #284D9B;"></button>
-                <button type="button" class="palette" data-couleur="#27ae60" style="background-color: #27ae60;"></button>
-                <button type="button" class="palette" data-couleur="#c0392b" style="background-color: #c0392b;"></button>
-                <button type="button" class="palette" data-couleur="#8e44ad" style="background-color: #8e44ad;"></button>
-            </div>
-        </div>
-        <footer>
-            <p>Fait par XXXX</p>
-            <section>
-                <nav>
-                    <a href="#">Mentions légales</a> <!-- # = mentionlegale.html-->
-                    <a href="#">RPE</a> <!-- # = rpe.html-->
-                </nav>
-            </section>
-        </footer>
-    </body>
-</html>
+    <h2>Choisir une palette de couleurs</h2>
+
+    <div id="liste_palettes">
+        <button type="button" class="palette active" data-couleur="#525aab" style="background-color: #525aab;"></button>
+        <button type="button" class="palette" data-couleur="#d96b27" style="background-color: #d96b27;"></button>
+        <button type="button" class="palette" data-couleur="#284D9B" style="background-color: #284D9B;"></button>
+        <button type="button" class="palette" data-couleur="#27ae60" style="background-color: #27ae60;"></button>
+        <button type="button" class="palette" data-couleur="#c0392b" style="background-color: #c0392b;"></button>
+        <button type="button" class="palette" data-couleur="#8e44ad" style="background-color: #8e44ad;"></button>
+    </div>
+</div>
+{% endblock %}
