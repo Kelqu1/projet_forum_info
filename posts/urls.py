@@ -8,7 +8,7 @@ urlpatterns = [
     path('decoration/', views.decoration, name='decoration'),
     path('login/', views.user_login, name='login'),
     path('modification/', views.modification, name='modification'),
-    path('profil/', views.profil, name='profil'),
+    path('profil/<uuid:user_id>/', views.profil, name='profil'),
     path('rgpd/', views.rgpd, name='rgpd'),
     path('mentions_legales/', views.mentions_legales, name='mentions_legales'),
 ]

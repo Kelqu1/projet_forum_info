@@ -6,7 +6,7 @@ class Utilisateur(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     pseudo = models.CharField(max_length=50, unique=True)
     mdp = models.CharField(max_length=128)  # stocker un hash, jamais en clair
-    pdp = models.CharField(max_length=255, blank=True)
+    pdp = models.CharField(max_length=255,default="images/profil.png")
     nom = models.CharField(max_length=100)
     couleur_profil = models.CharField(max_length=20, default="#1a73e8")
     date_creation = models.DateTimeField(auto_now_add=True)

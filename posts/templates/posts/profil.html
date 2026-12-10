@@ -3,42 +3,31 @@
 {% block title %}Page d'accueil{% endblock %}
 
 {% block content %}
+
+{}
 <div id="banniere">
-    <img src="" alt="photo de profil" title="php" />
-    <h1> pseudo </h1>  <!-- je change apres -->
-    <a href="{% url 'modification' %}" id="modification">✎</a>
-    <a href="{% url 'decoration' %}" id="personalisation">🖌️</a>
+    {% if utilisateur.pdp %}
+        <img src="{{ utilisateur.pdp }}" alt="photo de profil de {{ utilisateur.pseudo }}" />
+    {% endif %}
+    <h1>{{ utilisateur.pseudo }}</h1>
+    {% if est_proprio %}
+        <a href="{% url 'modification' %}" id="modification">✎</a>
+        <a href="{% url 'decoration' %}" id="personalisation">🖌️</a>
+    {% endif %}
 </div>
+
 <div class="profil_basic">
     <div class="profil_info_header">
         <h2> INFO </h2>
     </div>
     <div class="profil_info_body">
         <ul class="display_line_info">
+            {% for label, valeur in infos %}
             <li>
-                <div class="info_base">
-                    test  
-                </div>
-                <div class="info_utilisateur">
-                    je suis réponse
-                </div>
+                <div class="info_base">{{ label }}</div>
+                <div class="info_utilisateur">{{ valeur }}</div>
             </li>
-            <li>
-                <div class="info_base">
-                    test  
-                </div>
-                <div class="info_utilisateur">
-                    je suis réponse
-                </div>
-            </li>
-            <li>
-                <div class="info_base">
-                    test  
-                </div>
-                <div class="info_utilisateur">
-                    je suis réponse
-                </div>
-            </li>
+            {% endfor %}
         </ul>
     </div>
 </div>

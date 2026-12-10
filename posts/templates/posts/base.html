@@ -7,7 +7,7 @@
         <link rel="stylesheet" href="{% static 'css/desktop.css' %}" />
         <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
         <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-        <script src="{% static 'js/login.js' %}" defer></script>
+        <!--<script src="{% static 'js/login.js' %}" defer></script>-->
         <script src="{% static 'js/theme.js' %}" defer></script>
     </head>
     <body>
@@ -16,10 +16,19 @@
                 <img src="{% static 'images/logo_dark.png' %}" alt="logo en fond noir">
             </a>
             <button id="btn_theme" role="switch" aria-checked="false" aria-label="darkmode"></button>
-            <a id="pfp" href="{% url 'profil' %}">
-                <img src="{% static 'images/profil.png' %}" alt="pdp">
+            {% if utilisateur_connecte %}
+            <a id="pfp" href="{% url 'profil' utilisateur_connecte.id %}">{{ utilisateur_connecte.pseudo }}
+                <img src="{% static utilisateur_connecte.pdp %}" alt="pdp">
             </a>
             <button id="btn-deconnexion">⏻</button>
+            
+            <nav>
+                <a href="#">Discussions</a>
+                <a href="#">Actualités</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </nav>
+
+            {% else %}
             <nav>
                 <a href="#">Discussions</a>
                 <a href="#">Actualités</a>
@@ -27,6 +36,7 @@
                 <a href="{% url 'creation' %}">Créer un compte</a>
                 <a href="{% url 'login' %}">Se connecter</a>
             </nav>
+            {% endif %}
         </header>
 
         {% block content %}{% endblock %}

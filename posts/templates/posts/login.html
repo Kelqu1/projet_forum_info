@@ -6,15 +6,19 @@
 <section id="formulaire_conexion">
     <div id="bloc_formulaire_conexion">
         <h1> Veuillez vous connecter </h1>
-        <form>
+        <form method="post">
+            {% csrf_token %}
             <p>
-                <input type="text" name="nom" placeholder="Email/Pseudo" />
+                <input type="text" name="pseudo" placeholder="Pseudo" required />
             </p>
             <p>
-                <input type="password" name="mdp" placeholder="Mot de passe" />
+                <input type="password" name="mdp" placeholder="Mot de passe" required />
             </p>
+            {% if erreur %}
+            <p class="erreur">{{ erreur }}</p>
+            {% endif %}
             <p class="mdp-oublie">
-                <a href="#">Mot de passe oublié ?</a> <!-- le lien html il va surement changer c'est provisoire il s'appelle: mdp_oublie.html -->
+                <a href="#">Mot de passe oublié ?</a>
             </p>
             <p class="bouton-groupe">
                 <input type="submit" name="connexion" value="Connexion" />
