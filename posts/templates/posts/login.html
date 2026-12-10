@@ -1,62 +1,26 @@
-{% load static %}
+{% extends "posts/base.html" %}
 
-<!DOCTYPE html>
-<html lang="fr">
-    <head>
-        <meta charset="utf-8" />
-        <title>Page d'accueil</title>
-        <link rel="stylesheet" href="{% static 'css/desktop.css' %}" />
-        <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
-        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-        <script src="{% static 'js/login.js' %}" defer></script>
-        <script src="{% static 'js/theme.js' %}" defer></script>
-    </head>
-    <body>
-        <header>
-                <a class="logo" href="{% url 'index' %}">
-                    <img src="{% static 'images/logo_dark.png' %}" alt="logo en fond noir">
-                </a>
-                <button id="btn_theme" role="switch" aria-checked="false" aria-label="darkmode"></button>
-                <a id="pfp" href="{% url 'profil' %}">
-                    <img src="{% static 'images/profil.png' %}" alt="pdp">
-                </a>
-                <button id="btn-deconnexion">⏻</button>
-            <nav>
-                <a href="#">Discussions</a> <!-- # = discussion.html-->
-                <a href="#">Actualités</a> <!-- # = actualite.html-->
-                <a href="{% url 'contact' %}">Contact</a>
-                <a href="{% url 'creation' %}">Créé un compte</a>
-                <a href="{% url 'login' %}">Se connecter</a>
-            </nav>
-        </header>
-        <section id="formulaire_conexion">
-            <div id="bloc_formulaire_conexion">
-                <h1> Veuillez vous connecter </h1>
-                <form>
-                    <p>
-                        <input type="text" name="nom" placeholder="Email/Pseudo" />
-                    </p>
-                    <p>
-                        <input type="password" name="mdp" placeholder="Mot de passe" />
-                    </p>
-                    <p class="mdp-oublie">
-                        <a href="#">Mot de passe oublié ?</a> <!-- le lien html il va surement changer c'est provisoire il s'appelle: mdp_oublie.html -->
-                    </p>
-                    <p class="bouton-groupe">
-                        <input type="submit" name="connexion" value="Connexion" />
-                    </p>
-                </form>
-                <p class="inscription-texte"> Pas de compte ? <a href="{% url 'creation' %}">Inscrivez-vous</a></p>
-            </div>
-        </section>
-        <footer>
-            <p>Fait par XXXX</p>
-            <section>
-                <nav>
-                    <a href="#">Mentions légales</a> <!-- # = mentionlegale.html-->
-                    <a href="#">RPE</a> <!-- # = rpe.html-->
-                </nav>
-            </section>
-        </footer>
-    </body>
-</html>
+{% block title %}Page d'accueil{% endblock %}
+
+{% block content %}
+<section id="formulaire_conexion">
+    <div id="bloc_formulaire_conexion">
+        <h1> Veuillez vous connecter </h1>
+        <form>
+            <p>
+                <input type="text" name="nom" placeholder="Email/Pseudo" />
+            </p>
+            <p>
+                <input type="password" name="mdp" placeholder="Mot de passe" />
+            </p>
+            <p class="mdp-oublie">
+                <a href="#">Mot de passe oublié ?</a> <!-- le lien html il va surement changer c'est provisoire il s'appelle: mdp_oublie.html -->
+            </p>
+            <p class="bouton-groupe">
+                <input type="submit" name="connexion" value="Connexion" />
+            </p>
+        </form>
+        <p class="inscription-texte"> Pas de compte ? <a href="{% url 'creation' %}">Inscrivez-vous</a></p>
+    </div>
+</section>
+{% endblock %}

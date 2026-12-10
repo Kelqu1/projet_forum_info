@@ -392,6 +392,35 @@ section div{
     text-align: center;
 }
 
+footer {
+    height: auto;
+    padding: 0;
+}
+
+footer div {
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+    height: 35px;
+    margin: 0;
+}
+
+footer a {
+    display: table-cell;
+    vertical-align: middle;
+    line-height: 35px;
+    text-align: center;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+footer p {
+    margin: 0;
+    padding: 6px 0;
+    font-size: 1.1rem;
+    color: #bbbbbb;
+}
+
 /* css about the themes darkmode and lightmode*/ 
 
 body.lightmode {

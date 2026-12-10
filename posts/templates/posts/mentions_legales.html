@@ -1,0 +1,91 @@
+{% extends "posts/base.html" %}
+
+{% block title %}Page d'accueil{% endblock %}
+
+{% block content %}
+<section id="contenu">
+    <h1>Mentions légales</h1>
+
+    <h2>Éditeur du site</h2>
+    <p>
+        Ce site est un projet étudiant réalisé dans un cadre pédagogique par XX,
+        étudiants à [Nom de l'établissement], [Ville].<br>
+        Contact : <a href="{% url 'contact' %}">page de contact</a>
+    </p>
+
+    <h2>Directeur de la publication</h2>
+    <p>XX</p>
+
+    <h2>Hébergement</h2>
+    <p>
+        Le site est hébergé par [Nom de l'hébergeur],
+        [adresse de l'hébergeur], [site de l'hébergeur].
+    </p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>
+        Le code, la structure et les éléments graphiques du site sont la propriété
+        de leurs auteurs, sauf mention contraire. Les messages publiés sur le forum
+        restent la propriété de leurs auteurs, qui sont responsables de leur contenu.
+    </p>
+
+    <h2>Responsabilité</h2>
+    <p><section id="contenu">
+    <h1>Mentions légales</h1>
+
+    <h2>Éditeur du site</h2>
+    <p>
+        Ce site est un projet étudiant réalisé dans un cadre pédagogique par XX,
+        étudiants à [Nom de l'établissement], [Ville].<br>
+        Contact : <a href="{% url 'contact' %}">page de contact</a>
+    </p>
+
+    <h2>Directeur de la publication</h2>
+    <p>XX</p>
+
+    <h2>Hébergement</h2>
+    <p>
+        Le site est hébergé par [Nom de l'hébergeur],
+        [adresse de l'hébergeur], [site de l'hébergeur].
+    </p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>
+        Le code, la structure et les éléments graphiques du site sont la propriété
+        de leurs auteurs, sauf mention contraire. Les messages publiés sur le forum
+        restent la propriété de leurs auteurs, qui sont responsables de leur contenu.
+    </p>
+
+    <h2>Responsabilité</h2>
+    <p>
+        Les éditeurs s'efforcent de fournir des informations exactes mais ne
+        garantissent ni l'exactitude ni la disponibilité permanente du site.
+        Les contenus publiés par les utilisateurs n'engagent pas les éditeurs.
+        Tout contenu illicite peut être signalé via la page de contact.
+    </p>
+
+    <h2>Données personnelles et cookies</h2>
+    <p>
+        Les informations sur le traitement des données personnelles sont détaillées
+        dans la page <a href="{% url 'rgpd' %}">RPE</a>. Le site utilise uniquement
+        les cookies nécessaires à son fonctionnement (session, authentification).
+    </p>
+
+    <p><small>Dernière mise à jour : [date]</small></p>
+</section>
+        Les éditeurs s'efforcent de fournir des informations exactes mais ne
+        garantissent ni l'exactitude ni la disponibilité permanente du site.
+        Les contenus publiés par les utilisateurs n'engagent pas les éditeurs.
+        Tout contenu illicite peut être signalé via la page de contact.
+    </p>
+
+    <h2>Données personnelles et cookies</h2>
+    <p>
+        Les informations sur le traitement des données personnelles sont détaillées
+        dans la page <a href="{% url 'rgpd' %}">RPE</a>. Le site utilise uniquement
+        les cookies nécessaires à son fonctionnement (session, authentification).
+    </p>
+
+    <p><small>Dernière mise à jour : [date]</small></p>
+</section>
+{% endblock %}

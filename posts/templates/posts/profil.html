@@ -1,82 +1,45 @@
-{% load static %}
+{% extends "posts/base.html" %}
 
-<!DOCTYPE html>
-<html lang="fr">
-    <head>
-        <meta charset="utf-8" />
-        <title>Page d'accueil</title>
-        <link rel="stylesheet" href="{% static 'css/desktop.css' %}" />
-        <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
-        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-        <script src="{% static 'js/login.js' %}" defer></script>
-        <script src="{% static 'js/theme.js' %}" defer></script>
-        <script src="{% static 'js/decoration.js' %}" defer></script>
-    </head>
-    <body>
-        <header>
-                <a class="logo" href="{% url 'index' %}">
-                    <img src="{% static 'images/logo_dark.png' %}" alt="logo en fond noir">
-                </a>
-                <button id="btn_theme" role="switch" aria-checked="false" aria-label="darkmode"></button>
-                <a id="pfp" href="{% url 'profil' %}">
-                    <img src="{% static 'images/profil.png' %}" alt="pdp">
-                </a>
-                <button id="btn-deconnexion">⏻</button>
-            <nav>
-                <a href="#">Discussions</a> <!-- # = discussion.html-->
-                <a href="#">Actualités</a> <!-- # = actualite.html-->
-                <a href="{% url 'contact' %}">Contact</a>
-                <a href="{% url 'creation' %}">Créé un compte</a>
-                <a href="{% url 'login' %}">Se connecter</a>
-            </nav>
-        </header>
-        <div id="banniere">
-            <img src="" alt="photo de profil" title="php" />
-            <h1> pseudo </h1>  <!-- je change apres -->
-            <a href="{% url 'modification' %}" id="modification">✎</a>
-            <a href="{% url 'decoration' %}" id="personalisation">🖌️</a>
-        </div>
-        <div class="profil_basic">
-            <div class="profil_info_header">
-                <h2> INFO </h2>
-            </div>
-            <div class="profil_info_body">
-                <ul class="display_line_info">
-                    <li>
-                        <div class="info_base">
-                            test  
-                        </div>
-                        <div class="info_utilisateur">
-                            je suis réponse
-                        </div>
-                    </li>
-                    <li>
-                        <div class="info_base">
-                            test  
-                        </div>
-                        <div class="info_utilisateur">
-                            je suis réponse
-                        </div>
-                    </li>
-                    <li>
-                        <div class="info_base">
-                            test  
-                        </div>
-                        <div class="info_utilisateur">
-                            je suis réponse
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </div>
-        <footer>
-            <p>Fait par XXXX</p>
-            <section>
-                <nav>
-                    <a href="#">Mentions légales</a> <!-- # = mentionlegale.html-->
-                    <a href="#">RPE</a> <!-- # = rpe.html-->
-                </nav>
-            </section>
-        </footer>
-    </body>
-</html>
+{% block title %}Page d'accueil{% endblock %}
+
+{% block content %}
+<div id="banniere">
+    <img src="" alt="photo de profil" title="php" />
+    <h1> pseudo </h1>  <!-- je change apres -->
+    <a href="{% url 'modification' %}" id="modification">✎</a>
+    <a href="{% url 'decoration' %}" id="personalisation">🖌️</a>
+</div>
+<div class="profil_basic">
+    <div class="profil_info_header">
+        <h2> INFO </h2>
+    </div>
+    <div class="profil_info_body">
+        <ul class="display_line_info">
+            <li>
+                <div class="info_base">
+                    test  
+                </div>
+                <div class="info_utilisateur">
+                    je suis réponse
+                </div>
+            </li>
+            <li>
+                <div class="info_base">
+                    test  
+                </div>
+                <div class="info_utilisateur">
+                    je suis réponse
+                </div>
+            </li>
+            <li>
+                <div class="info_base">
+                    test  
+                </div>
+                <div class="info_utilisateur">
+                    je suis réponse
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
