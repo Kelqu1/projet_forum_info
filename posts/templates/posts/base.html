@@ -20,8 +20,10 @@
             <a id="pfp" href="{% url 'profil' utilisateur_connecte.id %}">{{ utilisateur_connecte.pseudo }}
                 <img src="{% static utilisateur_connecte.pdp %}" alt="pdp">
             </a>
-            <button id="btn-deconnexion">⏻</button>
-            
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" id="btn-deconnexion">⏻</button>
+            </form>
             <nav>
                 <a href="#">Discussions</a>
                 <a href="#">Actualités</a>

@@ -5,22 +5,37 @@
 {% block content %}
 <section id="formulaire_inscription">
     <div id="bloc_formulaire_inscription">
-        <form method="Post">
+
+        {% if errors %}
+            <div class="erreur">
+                <ul>
+                    {% for error in errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'inscription' %}">
+            {% csrf_token %}
+
             <div class="champ-groupe">
                 <label for="pseudo"><span class="obligatoire">*</span> Pseudo :</label>
-                <input type="text" id="pseudo" name="pseudo" placeholder="Votre pseudo" 
+                <input type="text" id="pseudo" name="pseudo" placeholder="Votre pseudo" value="{{ pseudo }}" 
                         pattern="[a-zA-Z0-9\-_\[\]]{3,15}" required />
                 <p class="indication">
                     Votre pseudo doit contenir 3 à 15 caractères alphanumériques. Autres caractères acceptés : - _ [ ]
                 </p>
             </div>
+
             <div class="champ-groupe">
                 <label for="email"><span class="obligatoire">*</span> Adresse e-mail :</label>
                 <div class="double-champ">
-                    <input type="email" id="email" name="email" placeholder="Votre adresse e-mail" required />
+                    <input type="email" id="email" name="email" placeholder="Votre adresse e-mail" value="{{ email }}" required />
                     <input type="email" id="email_confirm" name="email_confirm" placeholder="Confirmez votre adresse" required />
                 </div>
             </div>
+
             <div class="champ-groupe">
                 <label for="mdp"><span class="obligatoire">*</span> Mot de passe :</label>
                 <div class="double-champ">
@@ -33,12 +48,14 @@
                     Votre mot de passe doit contenir au moins 8 caractères, 1 chiffre, 1 minuscule, 1 majuscule et 1 caractère spécial.
                 </p>
             </div>
+
             <div class="cases-groupe">
                 <p>
                     <input type="checkbox" id="cgu" name="cgu" required />
                     <label for="cgu"><span class="obligatoire">*</span> J'ai lu et j'accepte <a href="#">les conditions générales d'utilisation</a>.</label>  <!-- # = cgu.html-->
                 </p>
             </div>
+
             <div class="bouton-groupe">
                 <input type="submit" name="inscription" value="Confirmer" />
             </div>
