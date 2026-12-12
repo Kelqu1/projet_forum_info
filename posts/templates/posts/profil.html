@@ -4,7 +4,6 @@
 {% block title %}Profil de {{ utilisateur.pseudo }}{% endblock %}
 
 {% block content %}
-
 <div id="banniere">
     {% if utilisateur.pdp %}
         <img src="{% static utilisateur.pdp %}" alt="photo de profil de {{ utilisateur.pseudo }}" />
@@ -18,13 +17,13 @@
 
 <div class="profil_basic">
     <div class="profil_info_header">
-        <h2> INFO </h2>
+        <h2 data-langue="profil.info_titre">INFO</h2>
     </div>
     <div class="profil_info_body">
         <ul class="display_line_info">
             {% for label, valeur in infos %}
             <li>
-                <div class="info_base">{{ label }}</div>
+                <div class="info_base" data-langue="profil.{{ label }}">{{ label }}</div>
                 <div class="info_utilisateur">{{ valeur }}</div>
             </li>
             {% endfor %}

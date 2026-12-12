@@ -4,7 +4,7 @@
 
 {% block content %}
 <div id="conteneur_modif_profil">
-    <h1>Modifier le profil</h1>
+    <h1 data-langue="modif.titre">Modifier le profil</h1>
     {% if erreur %}
     <p class="erreur">{{ erreur }}</p>
     {% endif %}
@@ -12,30 +12,31 @@
         {% csrf_token %}
         <div class="carte_categorie">
             <div class="carte_entete">
-                <h2>INFOS DU COMPTE</h2>
+                <h2 data-langue="modif.infos_compte">INFOS DU COMPTE</h2>
             </div>
             <div class="carte_corps">
                 <div class="ligne_param">
-                    <label for="pseudo">Pseudo :</label>
+                    <label for="pseudo" data-langue="modif.pseudo_label">Pseudo :</label>
                     <div class="champ_param">
-                        <input type="text" id="pseudo" name="pseudo" value="{{ pseudo }}" maxlength="50" required>
+                        <input type="text" id="pseudo" name="pseudo" value="{{ pseudo }}" data-langue="modif.pseudo_ph" placeholder="Nouveau pseudo" maxlength="50" required>
                     </div>
                 </div>
                 <div class="ligne_param">
-                    <label for="mdp">Nouveau mot de passe :</label>
+                    <label for="mdp" data-langue="modif.mdp_label">Nouveau mot de passe :</label>
                     <div class="champ_param">
-                        <input type="password" id="mdp" name="mdp" placeholder="Laisser vide pour ne pas changer">
+                        <input type="password" id="mdp" name="mdp" data-langue="modif.mdp_ph" placeholder="Laisser vide pour ne pas changer">
                     </div>
                 </div>
             </div>
         </div>
         <div class="carte_categorie">
             <div class="carte_entete">
-                <h2>SUPPRESSION DÉFINITIVE DU COMPTE</h2>
+                <h2 data-langue="modif.suppression_titre">SUPPRESSION DÉFINITIVE DU COMPTE</h2>
             </div>
             <div class="carte_corps">
                 <div class="ligne_param">
                     <button type="submit" name="supprimer" value="1"
+                            data-langue="modif.supprimer_bouton"
                             onclick="return confirm('Supprimer définitivement ton compte ?');">
                         Supprimer mon compte
                     </button>
@@ -43,7 +44,7 @@
             </div>
         </div>
         <div class="centre">
-            <button id="valider_profil" type="submit">Valider</button>
+            <button id="valider_profil" type="submit" data-langue="modif.valider">Valider</button>
         </div>
     </form>
 </div>

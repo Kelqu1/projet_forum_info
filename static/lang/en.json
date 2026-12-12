@@ -1,0 +1,74 @@
+{
+    "nav": {
+        "discussions": "Discussions",
+        "actualites": "News",
+        "contact": "Contact",
+        "inscription": "Sign up",
+        "connexion": "Log in"
+    },
+    "footer": {
+        "rgpd": "GDPR",
+        "mentions": "Legal notice",
+        "credit": "Made by XX"
+    },
+    "contact": {
+        "titre": "Contact form:",
+        "objet_label": "Subject:",
+        "objet_ph": "Subject",
+        "message_label": "Your message:",
+        "message_ph": "Your message",
+        "email_label": "Email address:",
+        "pseudo_label": "Your username:",
+        "pseudo_ph": "Your username",
+        "envoyer": "send"
+    },
+    "inscription": {
+        "pseudo_label": "Username:",
+        "pseudo_ph": "Your username",
+        "pseudo_indication": "Your username must contain 3 to 15 alphanumeric characters. Other accepted characters: - _ [ ]",
+        "email_label": "Email address:",
+        "email_ph": "Your email address",
+        "email_confirm_ph": "Confirm your email address",
+        "mdp_label": "Password:",
+        "mdp_ph": "Your password",
+        "mdp_confirm_ph": "Confirm your password",
+        "mdp_indication": "Your password must contain at least 8 characters, 1 number, 1 lowercase letter, 1 uppercase letter and 1 special character.",
+        "cgu_texte": "I have read and accept",
+        "cgu_lien": "the terms and conditions",
+        "confirmer": "Confirm",
+        "deja_compte": "Already have an account?",
+        "connectez_vous": "Log in"
+    },
+    "theme": {
+        "retour_profil": "Profile",
+        "sauvegarder": "Save theme",
+        "choisir_palette": "Choose a color palette"
+    },
+    "login": {
+        "titre": "Please log in",
+        "pseudo_ph": "Username",
+        "mdp_ph": "Password",
+        "mdp_oublie": "Forgot password?",
+        "bouton": "Log in",
+        "pas_de_compte": "Don't have an account?",
+        "inscrivez_vous": "Sign up"
+    },
+    "modif": {
+        "titre": "Edit profile",
+        "infos_compte": "ACCOUNT INFO",
+        "pseudo_label": "Username:",
+        "pseudo_ph": "New username",
+        "mdp_label": "New password:",
+        "mdp_ph": "Leave blank to keep unchanged",
+        "suppression_titre": "PERMANENT ACCOUNT DELETION",
+        "supprimer_bouton": "Delete my account",
+        "valider": "Confirm"
+    },
+    "profil": {
+        "info_titre": "INFO",
+        "Nom": "Name",
+        "Membre depuis": "Member since",
+        "Posts": "Posts",
+        "Commentaires": "Comments"
+    }
+}

@@ -4,13 +4,13 @@
 
 {% block content %}
 <div id="conteneur_personnalisation">
-    <a href="{% url 'profil' user_id %}" id="lien_retour">&larr; Le profil</a>
+    <a href="{% url 'profil' %}" id="lien_retour">&larr; <span data-langue="theme.retour_profil">Le profil</span></a>
 
     <div class="centre">
-        <button type="button" id="sauvegarder_theme">Sauvegarder le thème</button>
+        <button type="button" id="sauvegarder_theme" data-langue="theme.sauvegarder">Sauvegarder le thème</button>
     </div>
 
-    <h2>Choisir une palette de couleurs</h2>
+    <h2 data-langue="theme.choisir_palette">Choisir une palette de couleurs</h2>
 
     <div id="liste_palettes">
         <button type="button" class="palette active" data-couleur="#525aab" style="background-color: #525aab;"></button>

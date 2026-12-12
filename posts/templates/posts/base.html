@@ -9,6 +9,10 @@
         <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
         <!--<script src="{% static 'js/login.js' %}" defer></script>-->
         <script src="{% static 'js/theme.js' %}" defer></script>
+        <script>
+            const LANG_PATH = "{% static 'lang/' %}";
+        </script>
+        <script src="{% static 'js/langue.js' %}" defer></script>
         <script src="{% static 'js/decoration.js' %}" defer></script>
     </head>
     <body>
@@ -17,6 +21,12 @@
                 <img src="{% static 'images/logo_dark.png' %}" alt="logo en fond noir">
             </a>
             <button id="btn_theme" role="switch" aria-checked="false" aria-label="darkmode"></button>
+            
+            <select id="language-select" aria-label="Choisir la langue">
+                <option value="fr">🇫🇷 FR</option>
+                <option value="en">🇬🇧 EN</option>
+            </select>
+
             {% if utilisateur_connecte %}
             <a id="pfp" href="{% url 'profil' utilisateur_connecte.id %}">{{ utilisateur_connecte.pseudo }}
                 <img src="{% static utilisateur_connecte.pdp %}" alt="pdp">
@@ -26,18 +36,18 @@
                 <button type="submit" id="btn-deconnexion">⏻</button>
             </form>
             <nav>
-                <a href="#">Discussions</a>
-                <a href="#">Actualités</a>
-                <a href="{% url 'contact' %}">Contact</a>
+                <a href="#" data-langue="nav.discussions">Discussions</a>
+                <a href="#" data-langue="nav.actualites">Actualités</a>
+                <a href="{% url 'contact' %}" data-langue="nav.contact">Contact</a>
             </nav>
 
             {% else %}
             <nav>
-                <a href="#">Discussions</a>
-                <a href="#">Actualités</a>
-                <a href="{% url 'contact' %}">Contact</a>
-                <a href="{% url 'creation' %}">Créer un compte</a>
-                <a href="{% url 'login' %}">Se connecter</a>
+                <a href="#" data-langue="nav.discussions">Discussions</a>
+                <a href="#" data-langue="nav.actualites">Actualités</a>
+                <a href="{% url 'contact' %}" data-langue="nav.contact">Contact</a>
+                <a href="{% url 'creation' %}" data-langue="nav.inscription">Créer un compte</a>
+                <a href="{% url 'login' %}" data-langue="nav.connexion">Se connecter</a>
             </nav>
             {% endif %}
         </header>
@@ -46,10 +56,10 @@
 
         <footer>
             <nav>
-                <a href="{% url 'rgpd' %}">RGPD</a>
-                <a href="{% url 'mentions_legales' %}">Mentions légales</a>
+                <a href="{% url 'rgpd' %}" data-langue="footer.rgpd">RGPD</a>
+                <a href="{% url 'mentions_legales' %}" data-langue="footer.mentions">Mentions légales</a>
             </nav>
-            <p>Fait par XX</p>
+            <p data-langue="footer.credit">Fait par XX</p>
         </footer>
     </body>
 </html>

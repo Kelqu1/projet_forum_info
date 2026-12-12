@@ -5,26 +5,26 @@
 {% block content %}
 <section id="formulaire_conexion">
     <div id="bloc_formulaire_conexion">
-        <h1> Veuillez vous connecter </h1>
+        <h1 data-langue="login.titre">Veuillez vous connecter</h1>
         <form method="post">
             {% csrf_token %}
             <p>
-                <input type="text" name="pseudo" placeholder="Pseudo" required />
+                <input type="text" name="pseudo" data-langue="login.pseudo_ph" placeholder="Pseudo" required />
             </p>
             <p>
-                <input type="password" name="mdp" placeholder="Mot de passe" required />
+                <input type="password" name="mdp" data-langue="login.mdp_ph" placeholder="Mot de passe" required />
             </p>
             {% if erreur %}
             <p class="erreur">{{ erreur }}</p>
             {% endif %}
             <p class="mdp-oublie">
-                <a href="#">Mot de passe oublié ?</a>
+                <a href="#" data-langue="login.mdp_oublie">Mot de passe oublié ?</a>
             </p>
             <p class="bouton-groupe">
-                <input type="submit" name="connexion" value="Connexion" />
+                <input type="submit" name="connexion" data-langue="login.bouton" value="Connexion" />
             </p>
         </form>
-        <p class="inscription-texte"> Pas de compte ? <a href="{% url 'creation' %}">Inscrivez-vous</a></p>
+        <p class="inscription-texte"><span data-langue="login.pas_de_compte">Pas de compte ?</span> <a href="{% url 'creation' %}" data-langue="login.inscrivez_vous">Inscrivez-vous</a></p>
     </div>
 </section>
 {% endblock %}

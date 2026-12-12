@@ -1,0 +1,74 @@
+{
+    "nav": {
+        "discussions": "Discussions",
+        "actualites": "Actualités",
+        "contact": "Contact",
+        "inscription": "Créer un compte",
+        "connexion": "Se connecter"
+    },
+    "footer": {
+        "rgpd": "RGPD",
+        "mentions": "Mentions légales",
+        "credit": "Fait par XX"
+    },
+    "contact": {
+        "titre": "Formulaire de contact :",
+        "objet_label": "Objet :",
+        "objet_ph": "Objet",
+        "message_label": "Votre message :",
+        "message_ph": "Votre message",
+        "email_label": "Adresse e-mail :",
+        "pseudo_label": "Votre Pseudo :",
+        "pseudo_ph": "Votre pseudo",
+        "envoyer": "envoyer"
+    },
+    "inscription": {
+        "pseudo_label": "Pseudo :",
+        "pseudo_ph": "Votre pseudo",
+        "pseudo_indication": "Votre pseudo doit contenir 3 à 15 caractères alphanumériques. Autres caractères acceptés : - _ [ ]",
+        "email_label": "Adresse e-mail :",
+        "email_ph": "Votre adresse e-mail",
+        "email_confirm_ph": "Confirmez votre adresse",
+        "mdp_label": "Mot de passe :",
+        "mdp_ph": "Votre mot de passe",
+        "mdp_confirm_ph": "Confirmez votre mot de passe",
+        "mdp_indication": "Votre mot de passe doit contenir au moins 8 caractères, 1 chiffre, 1 minuscule, 1 majuscule et 1 caractère spécial.",
+        "cgu_texte": "J'ai lu et j'accepte",
+        "cgu_lien": "les conditions générales d'utilisation",
+        "confirmer": "Confirmer",
+        "deja_compte": "Déjà un compte ?",
+        "connectez_vous": "Connectez-vous"
+    },
+    "theme": {
+        "retour_profil": "Le profil",
+        "sauvegarder": "Sauvegarder le thème",
+        "choisir_palette": "Choisir une palette de couleurs"
+    },
+    "login": {
+        "titre": "Veuillez vous connecter",
+        "pseudo_ph": "Pseudo",
+        "mdp_ph": "Mot de passe",
+        "mdp_oublie": "Mot de passe oublié ?",
+        "bouton": "Connexion",
+        "pas_de_compte": "Pas de compte ?",
+        "inscrivez_vous": "Inscrivez-vous"
+    },
+    "modif": {
+        "titre": "Modifier le profil",
+        "infos_compte": "INFOS DU COMPTE",
+        "pseudo_label": "Pseudo :",
+        "pseudo_ph": "Nouveau pseudo",
+        "mdp_label": "Nouveau mot de passe :",
+        "mdp_ph": "Laisser vide pour ne pas changer",
+        "suppression_titre": "SUPPRESSION DÉFINITIVE DU COMPTE",
+        "supprimer_bouton": "Supprimer mon compte",
+        "valider": "Valider"
+    },
+    "profil": {
+        "info_titre": "INFO",
+        "Nom": "Nom",
+        "Membre depuis": "Membre depuis",
+        "Posts": "Posts",
+        "Commentaires": "Commentaires"
+    }
+}
