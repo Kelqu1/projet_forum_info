@@ -4,31 +4,27 @@
 
 {% block content %}
 <section id="contenu">
-    <div id="astuces_tec" class="forum_topic">
+    {% for topic in topics %}
+    {% if topic.derniers_posts %}
+    <div class="forum_topic">
+        <h2 class="topic-titre">{{ topic.nom_topic }}</h2>
         <ul>
+            {% for post in topic.derniers_posts %}
             <li>
                 <a href="#" class="sujet-carte">
-                    <div class="sujet-gauche">
-                        <span class="sujet-titre">Comment bien débuter en HTML et CSS ?</span>
-                        <span class="sujet-auteur">Publié par Jean • Aujourd'hui à 14:30</span>
-                    </div>
-                    <div class="sujet-droite">
-                        <span class="sujet-reponses">14 réponses</span>
-                    </div>
+                    <span class="sujet-titre">{{ post.titre }}</span>
+                    <span class="sujet-auteur">
+                        Publié par {{ post.utilisateur.pseudo }} • {{ post.date_creation|date:"d/m/Y H:i" }}
+                    </span>
+                    <span class="sujet-reponses">{{ post.nb_reponses }} réponse{{ post.nb_reponses|pluralize }}</span>
                 </a>
             </li>
-            <li>
-                <a href="#" class="sujet-carte">
-                    <div class="sujet-gauche">
-                        <span class="sujet-titre">Partagez vos meilleures astuces Flexbox</span>
-                        <span class="sujet-auteur">Publié par Marie • Hier</span>
-                    </div>
-                    <div class="sujet-droite">
-                        <span class="sujet-reponses">8 réponses</span>
-                    </div>
-                </a>
-            </li>
+            {% endfor %}
         </ul>
     </div>
+    {% endif %}
+    {% empty %}
+    <p>Aucun topic pour le moment.</p>
+    {% endfor %}
 </section>
 {% endblock %}

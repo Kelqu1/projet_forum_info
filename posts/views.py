@@ -1,10 +1,18 @@
 from django.shortcuts import render,get_object_or_404,redirect
-from posts.models import Utilisateur
+from posts.models import Utilisateur,Post,Topic
 from django.contrib.auth.hashers import make_password, check_password
+from django.db.models import Count,Prefetch
 
 # Create your views here.
 def index(request):
-    return render(request, 'posts/index.html')
+    derniers = (Post.objects
+                .select_related('utilisateur')
+                .annotate(nb_reponses=Count('commentaires'))
+                .order_by('-date_creation'))
+    topics = Topic.objects.prefetch_related(
+        Prefetch('posts', queryset=derniers[:2], to_attr='derniers_posts')
+    )
+    return render(request, 'posts/index.html', {'topics': topics})
 
 def contact(request):
     return render(request, 'posts/contact.html')
@@ -55,7 +63,7 @@ def modification(request):
         mdp = request.POST.get('mdp', '')
 
         if not pseudo:
-            erreur = "Le pseudo ne peut pas être vide"
+            erreur = "un pseudo ne peux pas être vide"
         elif len(pseudo) > 50:
             erreur = "Le pseudo ne peut pas dépasser 50 caractères"
         elif Utilisateur.objects.filter(pseudo=pseudo).exclude(id=utilisateur.id).exists():

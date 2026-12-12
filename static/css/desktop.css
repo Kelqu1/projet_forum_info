@@ -95,11 +95,14 @@ header {
 }
 
 #contenu {
-    background-color : #E0E0E0;
+    background-color: #E0E0E0;
+    padding: 20px 0 80px; /* 80px en bas : le footer est fixed */
 }
 
 #contenu ul {
-    list-style-type: none;
+    list-style: none;
+    padding: 0 15px;
+    margin: 0;
 }
 
 footer { 
@@ -117,16 +120,6 @@ header,footer {
 
 nav,#contenu{
     width:100%;
-}
-
-.sujet-carte{
-    margin-bottom: 100px;
-    padding: auto;
-}
-
-.sujet-carte:hover{
-    background-color: blue;
-    color: #E0E0E0;
 }
 
 #contenu{
@@ -171,18 +164,73 @@ section div{
     width:100%;
 }
 
-.forum_topic{
+.forum_topic {
     width: 100%;
-    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: left;
 }
 
-#contenu a{
+.sujet-carte {
+    display: block;
+    position: relative;          /* repère pour les éléments à droite */
+    margin-bottom: 14px;
+    padding: 14px 140px 14px 18px; /* 140px à droite : place réservée au badge */
+    background: #fafbfe;
+    border: 2px solid #284D9B;
+    border-radius: 8px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sujet-carte:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    background: #e4ebfa; 
+}
+
+.sujet-titre {
+    display: block;
+    font-size: 1.05rem;
+}
+
+.sujet-auteur {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.85rem;
+    font-weight: normal;
+    color: #666;
+}
+
+/* élément aligné à droite, indépendant du reste de la carte */
+.sujet-reponses {
+    display: inline-block;
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    transform: translateY(-50%);  /* centré verticalement */
+    padding: 4px 12px;
+    border-radius: 12px;
+    background: #e8eefb;
+    color: #0f2658;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+body.darkmode .sujet-carte {
+    background: #35353c;
+    border-color: #b9d8e6;
+}
+
+body.darkmode .sujet-auteur { color: #aaa; }
+body.darkmode .sujet-reponses { background: #1b1b1f; color: #b9d8e6; }
+
+#contenu a:not(.sujet-carte){
     color: #000000;
     font-weight: bold;
     text-decoration: none;
 }
 
-#contenu a:hover{
+#contenu a:not(.sujet-carte):hover{
     color:#284D9B;
     text-decoration: underline;
 }
