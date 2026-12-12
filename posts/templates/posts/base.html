@@ -9,6 +9,7 @@
         <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
         <!--<script src="{% static 'js/login.js' %}" defer></script>-->
         <script src="{% static 'js/theme.js' %}" defer></script>
+        <script src="{% static 'js/decoration.js' %}" defer></script>
     </head>
     <body>
         <header>
@@ -20,8 +21,10 @@
             <a id="pfp" href="{% url 'profil' utilisateur_connecte.id %}">{{ utilisateur_connecte.pseudo }}
                 <img src="{% static utilisateur_connecte.pdp %}" alt="pdp">
             </a>
-            <button id="btn-deconnexion">⏻</button>
-            
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" id="btn-deconnexion">⏻</button>
+            </form>
             <nav>
                 <a href="#">Discussions</a>
                 <a href="#">Actualités</a>

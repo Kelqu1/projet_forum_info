@@ -1,7 +1,6 @@
 from django.shortcuts import render,get_object_or_404,redirect
 from posts.models import Utilisateur
 from django.contrib.auth.hashers import make_password, check_password
-from posts.models import Utilisateur
 
 # Create your views here.
 def index(request):
@@ -13,8 +12,8 @@ def contact(request):
 def creation(request):
     return render(request, 'posts/creation.html')
 
-def decoration(request):
-    return render(request, 'posts/decoration.html')
+def decoration(request, user_id):
+    return render(request, 'posts/decoration.html', {'user_id': user_id})
 
 def pseudo_vers_uuid(pseudo):
     #renvoie none si 
@@ -34,14 +33,52 @@ def user_login(request):
         return render(request, 'posts/login.html', {'erreur': 'Pseudo ou mot de passe incorrect'})
     return render(request, 'posts/login.html')
 
+def user_logout(request):
+    request.session.flush()
+    return redirect('index')
+
 def modification(request):
-    return render(request, 'posts/modification.html')
+    uid = request.session.get('user_id')
+    utilisateur = Utilisateur.objects.filter(id=uid).first() if uid else None
+    if not utilisateur:
+        return redirect('login')
+
+    erreur = None
+    pseudo = utilisateur.pseudo
+    if request.method == 'POST':
+        if 'supprimer' in request.POST:
+            utilisateur.delete()
+            request.session.flush()
+            return redirect('index')
+
+        pseudo = request.POST.get('pseudo', '').strip()
+        mdp = request.POST.get('mdp', '')
+
+        if not pseudo:
+            erreur = "Le pseudo ne peut pas être vide"
+        elif len(pseudo) > 50:
+            erreur = "Le pseudo ne peut pas dépasser 50 caractères"
+        elif Utilisateur.objects.filter(pseudo=pseudo).exclude(id=utilisateur.id).exists():
+            erreur = "Ce pseudo est déjà pris"
+
+        if not erreur:
+            utilisateur.pseudo = pseudo
+            if mdp:
+                utilisateur.mdp = make_password(mdp)
+            utilisateur.save()
+            return redirect('profil', user_id=utilisateur.id)
+
+    return render(request, 'posts/modification.html', {
+        'erreur': erreur,
+        'pseudo': pseudo,
+        'utilisateur': utilisateur,
+    })
 
 def profil(request, user_id):
     utilisateur = get_object_or_404(Utilisateur, id=user_id)
     est_proprio = request.session.get('user_id') == str(utilisateur.id)
     infos = [
-    ("Nom", utilisateur.nom),
+    ("Peusdo", utilisateur.pseudo),
     ("Membre depuis", utilisateur.date_creation.strftime("%d/%m/%Y")),
     ("Posts", utilisateur.posts.count()),
     ("Commentaires", utilisateur.commentaires.count()),]
@@ -57,3 +94,56 @@ def rgpd(request):
 
 def mentions_legales(request):
     return render(request, 'posts/mentions_legales.html')
+
+def inscription(request):
+    if request.method == "POST":
+        pseudo = request.POST.get("pseudo", "").strip()
+        email = request.POST.get("email", "").strip().lower()
+        email_confirm = request.POST.get("email_confirm", "").strip().lower()
+        mdp = request.POST.get("mdp", "")
+        mdp_confirm = request.POST.get("mdp_confirm", "")
+        cgu = request.POST.get("cgu")
+
+        errors = []
+
+        if not (3 <= len(pseudo) <= 15):
+            errors.append("Le pseudo doit contenir entre 3 et 15 caractères.")
+
+        if pseudo_vers_uuid(pseudo) is not None:
+            errors.append("Ce pseudo est déjà pris.")
+
+        if not email or email != email_confirm:
+            errors.append("Les adresses e-mail ne correspondent pas.")
+
+        if Utilisateur.objects.filter(email=email).exists():
+            errors.append("Cette adresse e-mail est déjà utilisée.")
+
+        if len(mdp) < 8 :
+            errors.append(
+                "Le mot de passe doit contenir au moins 8 caractères, 1 minuscule, 1 majuscule, 1 chiffre et 1 caractère spécial."
+            )
+
+        if mdp != mdp_confirm:
+            errors.append("Les mots de passe ne correspondent pas.")
+
+        if not cgu:
+            errors.append("Vous devez accepter les conditions générales d'utilisation.")
+
+        if errors:
+            return render(request, "posts/creation.html", {
+                "errors": errors,
+                "pseudo": pseudo,
+                "email": email,
+            })
+
+        utilisateur = Utilisateur.objects.create(
+            pseudo=pseudo,
+            email=email,
+            mdp=make_password(mdp),
+        )
+        request.session.cycle_key()
+        request.session["user_id"] = str(utilisateur.id)
+        return redirect("index")
+
+    return render(request, "posts/creation.html")
+

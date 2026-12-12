@@ -5,10 +5,12 @@ urlpatterns = [
     path('', views.index, name='index'),
     path('contact/', views.contact, name='contact'),
     path('creation/', views.creation, name='creation'),
-    path('decoration/', views.decoration, name='decoration'),
+    path('decoration/<uuid:user_id>/', views.decoration, name='decoration'),
     path('login/', views.user_login, name='login'),
+    path('logout/', views.user_logout, name='logout'),
     path('modification/', views.modification, name='modification'),
     path('profil/<uuid:user_id>/', views.profil, name='profil'),
     path('rgpd/', views.rgpd, name='rgpd'),
     path('mentions_legales/', views.mentions_legales, name='mentions_legales'),
+    path('inscription/', views.inscription, name='inscription'),
 ]
