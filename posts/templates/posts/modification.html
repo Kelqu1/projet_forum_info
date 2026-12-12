@@ -1,10 +1,13 @@
 {% extends "posts/base.html" %}
 
-{% block title %}Page d'accueil{% endblock %}
+{% block title %}Modifier le profil{% endblock %}
 
 {% block content %}
 <div id="conteneur_modif_profil">
     <h1>Modifier le profil</h1>
+    {% if erreur %}
+    <p class="erreur">{{ erreur }}</p>
+    {% endif %}
     <form action="{% url 'modification' %}" method="POST">
         {% csrf_token %}
         <div class="carte_categorie">
@@ -15,13 +18,7 @@
                 <div class="ligne_param">
                     <label for="pseudo">Pseudo :</label>
                     <div class="champ_param">
-                        <input type="text" id="pseudo" name="pseudo" placeholder="Nouveau pseudo">
-                    </div>
-                </div>
-                <div class="ligne_param">
-                    <label for="email">Adresse e-mail :</label>
-                    <div class="champ_param">
-                        <input type="email" id="email" name="email" placeholder="Nouvelle adresse e-mail">
+                        <input type="text" id="pseudo" name="pseudo" value="{{ pseudo }}" maxlength="50" required>
                     </div>
                 </div>
                 <div class="ligne_param">
@@ -38,9 +35,10 @@
             </div>
             <div class="carte_corps">
                 <div class="ligne_param">
-                    <p>
-                        A implémenter directement dans django pour supprimer le compte
-                    </p>
+                    <button type="submit" name="supprimer" value="1"
+                            onclick="return confirm('Supprimer définitivement ton compte ?');">
+                        Supprimer mon compte
+                    </button>
                 </div>
             </div>
         </div>

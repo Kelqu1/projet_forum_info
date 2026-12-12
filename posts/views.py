@@ -12,8 +12,8 @@ def contact(request):
 def creation(request):
     return render(request, 'posts/creation.html')
 
-def decoration(request):
-    return render(request, 'posts/decoration.html')
+def decoration(request, user_id):
+    return render(request, 'posts/decoration.html', {'user_id': user_id})
 
 def pseudo_vers_uuid(pseudo):
     #renvoie none si 
@@ -38,7 +38,41 @@ def user_logout(request):
     return redirect('index')
 
 def modification(request):
-    return render(request, 'posts/modification.html')
+    uid = request.session.get('user_id')
+    utilisateur = Utilisateur.objects.filter(id=uid).first() if uid else None
+    if not utilisateur:
+        return redirect('login')
+
+    erreur = None
+    pseudo = utilisateur.pseudo
+    if request.method == 'POST':
+        if 'supprimer' in request.POST:
+            utilisateur.delete()
+            request.session.flush()
+            return redirect('index')
+
+        pseudo = request.POST.get('pseudo', '').strip()
+        mdp = request.POST.get('mdp', '')
+
+        if not pseudo:
+            erreur = "Le pseudo ne peut pas être vide"
+        elif len(pseudo) > 50:
+            erreur = "Le pseudo ne peut pas dépasser 50 caractères"
+        elif Utilisateur.objects.filter(pseudo=pseudo).exclude(id=utilisateur.id).exists():
+            erreur = "Ce pseudo est déjà pris"
+
+        if not erreur:
+            utilisateur.pseudo = pseudo
+            if mdp:
+                utilisateur.mdp = make_password(mdp)
+            utilisateur.save()
+            return redirect('profil', user_id=utilisateur.id)
+
+    return render(request, 'posts/modification.html', {
+        'erreur': erreur,
+        'pseudo': pseudo,
+        'utilisateur': utilisateur,
+    })
 
 def profil(request, user_id):
     utilisateur = get_object_or_404(Utilisateur, id=user_id)
