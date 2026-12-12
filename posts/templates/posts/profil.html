@@ -1,10 +1,9 @@
 {% extends "posts/base.html" %}
 
-{% block title %}Page d'accueil{% endblock %}
+{% block title %}Profil de {{ utilisateur.pseudo }}{% endblock %}
 
 {% block content %}
 
-{}
 <div id="banniere">
     {% if utilisateur.pdp %}
         <img src="{{ utilisateur.pdp }}" alt="photo de profil de {{ utilisateur.pseudo }}" />
@@ -12,7 +11,7 @@
     <h1>{{ utilisateur.pseudo }}</h1>
     {% if est_proprio %}
         <a href="{% url 'modification' %}" id="modification">✎</a>
-        <a href="{% url 'decoration' %}" id="personalisation">🖌️</a>
+        <a href="{% url 'decoration' utilisateur.id %}" id="personalisation">🖌️</a>
     {% endif %}
 </div>
 
