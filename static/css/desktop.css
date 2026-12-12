@@ -1108,3 +1108,32 @@ html.konami-mode.lightmode #btn-deconnexion:hover {
     background-color: #0f380f;
     color: #9bbc0f;
 }
+
+
+/* ===== Boutons haut / bas de page (ancres) ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+.btn-scroll {
+    position: fixed;
+    left: 15px;
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 50%;
+    background: #284D9B;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.3rem;
+}
+
+#lien-haut { top: 15px; }
+#lien-bas  { bottom: 70px; }          /* au-dessus du footer de 50px */
+
+body.darkmode .btn-scroll {
+    background: #b9d8e6;
+    color: #1b1b1f;
+}

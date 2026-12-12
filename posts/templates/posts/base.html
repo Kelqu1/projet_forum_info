@@ -25,7 +25,7 @@
         <script src="{% static 'js/konami.js' %}" defer></script>
     </head>
     <body>
-        <header>
+        <header id="header">
             <a class="logo" href="{% url 'index' %}">
                 <img src="{% static 'images/logo_dark.png' %}" alt="logo en fond noir">
             </a>
@@ -63,7 +63,7 @@
 
         {% block content %}{% endblock %}
 
-        <footer>
+        <footer id="footer">
             <nav>
                 <a href="{% url 'rgpd' %}" data-langue="footer.rgpd">RGPD</a>
                 <a href="{% url 'mentions_legales' %}" data-langue="footer.mentions">Mentions légales</a>
