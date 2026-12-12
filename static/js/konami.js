@@ -1,37 +1,43 @@
+if(sessionStorage.getItem('konamiMode') === 'active') {
+    document.documentElement.classList.add('konami-mode');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-    const konamiCode = [
-        'ArrowUp', 'ArrowUp',
-        'ArrowDown', 'ArrowDown',
-        'ArrowLeft', 'ArrowRight',
-        'ArrowLeft', 'ArrowRight',
-        'b', 'a'
-    ];
+    const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
     let currentIndex = 0;
 
     document.addEventListener('keydown', (event) => {
-        // Éviter de déclencher l'easter egg quand l'utilisateur écrit un message
         const tag = event.target.tagName.toLowerCase();
-        if (tag === 'input' || tag === 'textarea' || event.target.isContentEditable) {
+        if(tag === 'input' || tag === 'textarea') {
             return;
         }
-
-        // Normaliser la touche (gérer les majuscules pour B et A)
+        
         const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-
-        if (key === konamiCode[currentIndex]) {
+        if(key === konamiCode[currentIndex]) {
             currentIndex++;
-            if (currentIndex === konamiCode.length) {
+            if(currentIndex === konamiCode.length) {
                 triggerEasterEgg();
-                currentIndex = 0; // Réinitialiser pour pouvoir le refaire
+                currentIndex = 0;
             }
-        } else {
-            // Si la touche est mauvaise, vérifier si c'est le début d'une nouvelle séquence
+        }
+        else {
             currentIndex = (key === konamiCode[0]) ? 1 : 0;
         }
     });
 
     function triggerEasterEgg() {
-        document.body.classList.toggle('konami-mode');
-        alert('🎮 Konami Code activé ! Mode rétro débloqué.');
+        const isActive = document.documentElement.classList.toggle('konami-mode');
+        if(isActive) {
+            sessionStorage.setItem('konamiMode', 'active');
+            alert('🎮 Konami Code activé ! Mode rétro débloqué.');
+            document.documentElement.classList.add('konami-roll');
+            document.body.addEventListener('animationend', () => {
+                document.documentElement.classList.remove('konami-roll');
+            }, { once: true });
+        }
+        else {
+            sessionStorage.removeItem('konamiMode');
+            alert('Mode normal rétabli.');
+        }
     }
 });
