@@ -78,7 +78,7 @@ def profil(request, user_id):
     utilisateur = get_object_or_404(Utilisateur, id=user_id)
     est_proprio = request.session.get('user_id') == str(utilisateur.id)
     infos = [
-    ("Nom", utilisateur.nom),
+    ("Peusdo", utilisateur.pseudo),
     ("Membre depuis", utilisateur.date_creation.strftime("%d/%m/%Y")),
     ("Posts", utilisateur.posts.count()),
     ("Commentaires", utilisateur.commentaires.count()),]

@@ -1,4 +1,5 @@
 {% extends "posts/base.html" %}
+{% load static %}
 
 {% block title %}Profil de {{ utilisateur.pseudo }}{% endblock %}
 
@@ -6,7 +7,7 @@
 
 <div id="banniere">
     {% if utilisateur.pdp %}
-        <img src="{{ utilisateur.pdp }}" alt="photo de profil de {{ utilisateur.pseudo }}" />
+        <img src="{% static utilisateur.pdp %}" alt="photo de profil de {{ utilisateur.pseudo }}" />
     {% endif %}
     <h1>{{ utilisateur.pseudo }}</h1>
     {% if est_proprio %}
