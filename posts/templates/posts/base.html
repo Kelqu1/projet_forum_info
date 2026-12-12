@@ -4,6 +4,14 @@
     <head>
         <meta charset="utf-8" />
         <title>{% block title %}Forum{% endblock %}</title>
+        <script>
+            document.documentElement.classList.add('no-transition');
+            if (sessionStorage.getItem('konamiMode') === 'active') {
+                document.documentElement.classList.add('konami-mode');
+            }
+            const savedTheme = localStorage.getItem('theme') || 'lightmode';
+            document.documentElement.classList.add(savedTheme);
+        </script>
         <link rel="stylesheet" href="{% static 'css/desktop.css' %}" />
         <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
         <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -14,6 +22,7 @@
         </script>
         <script src="{% static 'js/langue.js' %}" defer></script>
         <script src="{% static 'js/decoration.js' %}" defer></script>
+        <script src="{% static 'js/konami.js' %}" defer></script>
     </head>
     <body>
         <header>

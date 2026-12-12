@@ -420,32 +420,47 @@ footer p {
     color: #bbbbbb;
 }
 
-/* css about the themes darkmode and lightmode*/ 
-
-body.lightmode {
-    background-color: lightgray;
-    color: #000000;
-    transition: background-color 0.5s ease ;
-}
-
-body.darkmode {
+html.darkmode body {
     background-color: #1b1b1f;
     color: #eeeeee;
-    transition: background-color 0.5s ease ;
+    transition: none;
 }
 
-body.darkmode #contenu {
+/* Coupe les transitions uniquement pendant le chargement initial */
+html.no-transition,
+html.no-transition * {
+    transition: none !important;
+}
+
+html.lightmode body {
+    background-color: lightgray;
+    color: #000000;
+    transition: background-color 1s ease, color 1s ease;
+}
+
+html.darkmode body {
+    background-color: #1b1b1f;
+    color: #eeeeee;
+    transition: background-color 1s ease, color 1s ease;
+}
+
+html.darkmode #contenu {
     background-color: #29292e;
     color: #eeeeee;
-    transition: background-color 0.5s ease ;
+    transition: background-color 1s ease, color 1s ease;
 }
-
-body.darkmode #contenu a {
+html.darkmode #contenu a {
     color: #b9d8e6;
 }
 
-body.darkmode #contenu a:hover {
+html.darkmode #contenu a:hover {
     color: #ffffff;
+}
+
+html.darkmode #conteneur_modif_profil > h1,
+html.darkmode #lien_retour,
+html.darkmode #conteneur_personnalisation h2 {
+    color: #eeeeee;
 }
 
 /*fin css darkmode et lightmode */
@@ -626,7 +641,7 @@ a:focus-visible ,input:focus-visible, button:focus-visible{ outline: 3px solid #
     color: #1b1b1f;
 }
 
-body.darkmode #conteneur_modif_profil > h1 {
+html.darkmode #conteneur_modif_profil > h1 {
     color: #eeeeee;
 }
 
@@ -751,7 +766,7 @@ body.darkmode #conteneur_modif_profil > h1 {
     margin-bottom: 15px;
 }
 
-body.darkmode #lien_retour {
+html.darkmode #lien_retour {
     color: #eeeeee;
 }
 
@@ -782,7 +797,7 @@ body.darkmode #lien_retour {
     color: #1b1b1f;
 }
 
-body.darkmode #conteneur_personnalisation h2 {
+html.darkmode #conteneur_personnalisation h2 {
     color: #eeeeee;
 }
 
@@ -833,4 +848,215 @@ body.darkmode #conteneur_personnalisation h2 {
 #language-select:hover {
     background-color: #44444a;
     transform: translateY(-2px);
+}
+html.konami-mode * {
+    font-family: 'Courier New', Courier, monospace;
+}
+
+html.konami-mode #btn_theme::before {
+    content: "🕹️";
+}
+
+html.konami-mode.darkmode body {
+    background-color: #090a0f;
+    color: #00ffcc;
+}
+
+html.konami-mode.darkmode header,
+html.konami-mode.darkmode footer,
+html.konami-mode.darkmode nav a {
+    background-color: #121521;
+    border-bottom: 1px solid #00ffcc;
+}
+
+html.konami-mode.darkmode footer {
+    border-top: 1px solid #00ffcc;
+    border-bottom: none;
+}
+
+html.konami-mode.darkmode nav a:hover {
+    background-color: #ff007f;
+    color: #ffffff;
+}
+
+html.konami-mode.darkmode #contenu {
+    background-color: #10131c;
+    color: #e0fbfc;
+}
+
+html.konami-mode.darkmode #contenu a {
+    color: #ff007f;
+}
+
+html.konami-mode.darkmode #contenu a:hover {
+    color: #00ffcc;
+    text-shadow: 0 0 8px #00ffcc;
+}
+
+html.konami-mode.darkmode .sujet-carte:hover {
+    background-color: #ff007f;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.6);
+}
+
+html.konami-mode.darkmode #banniere,
+html.konami-mode.darkmode .profil_basic {
+    background-color: #1a1f35;
+    color: #00ffcc;
+    border: 2px solid #00ffcc;
+    box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+}
+
+html.konami-mode.darkmode #bloc_formulaire_conexion,
+html.konami-mode.darkmode #bloc_formulaire_contact,
+html.konami-mode.darkmode #bloc_formulaire_inscription,
+html.konami-mode.darkmode .carte_categorie {
+    background-color: #121521;
+    border: 1px solid #ff007f;
+    box-shadow: 0 0 12px rgba(255, 0, 127, 0.25);
+}
+
+html.konami-mode.darkmode input[type="submit"],
+html.konami-mode.darkmode #valider_profil,
+html.konami-mode.darkmode #sauvegarder_theme {
+    background-color: #00ffcc;
+    color: #090a0f;
+    box-shadow: 0 0 10px #00ffcc;
+}
+
+html.konami-mode.darkmode input[type="submit"]:hover,
+html.konami-mode.darkmode #valider_profil:hover,
+html.konami-mode.darkmode #sauvegarder_theme:hover {
+    background-color: #ff007f;
+    color: #ffffff;
+    box-shadow: 0 0 15px #ff007f;
+}
+
+html.konami-mode.darkmode #btn_theme {
+    background-color: #ff007f;
+}
+
+html.konami-mode.lightmode body {
+    background-color: #9bbc0f;
+    color: #0f380f;
+}
+
+html.konami-mode.lightmode header,
+html.konami-mode.lightmode footer,
+html.konami-mode.lightmode nav a {
+    background-color: #0f380f;
+    color: #9bbc0f;
+}
+
+html.konami-mode.lightmode nav a:hover {
+    background-color: #306230;
+    color: #ffffff;
+}
+
+html.konami-mode.lightmode #contenu {
+    background-color: #8bac0f;
+    color: #0f380f;
+}
+
+html.konami-mode.lightmode #contenu a {
+    color: #0f380f;
+    text-decoration: underline;
+}
+
+html.konami-mode.lightmode #contenu a:hover {
+    background-color: #0f380f;
+    color: #9bbc0f;
+}
+
+html.konami-mode.lightmode .sujet-carte:hover {
+    background-color: #306230;
+    color: #9bbc0f;
+}
+
+html.konami-mode.lightmode #banniere,
+html.konami-mode.lightmode .profil_basic {
+    background-color: #306230;
+    color: #9bbc0f;
+    border: 3px solid #0f380f;
+}
+
+html.konami-mode.lightmode #bloc_formulaire_conexion,
+html.konami-mode.lightmode #bloc_formulaire_contact,
+html.konami-mode.lightmode #bloc_formulaire_inscription,
+html.konami-mode.lightmode .carte_categorie {
+    background-color: #306230;
+    color: #9bbc0f;
+    border: 3px solid #0f380f;
+}
+
+html.konami-mode.lightmode input[type="submit"],
+html.konami-mode.lightmode #valider_profil,
+html.konami-mode.lightmode #sauvegarder_theme {
+    background-color: #0f380f;
+    color: #9bbc0f;
+}
+
+html.konami-mode.lightmode input[type="submit"]:hover,
+html.konami-mode.lightmode #valider_profil:hover,
+html.konami-mode.lightmode #sauvegarder_theme:hover {
+    background-color: #9bbc0f;
+    color: #0f380f;
+    border: 2px solid #0f380f;
+}
+
+html.konami-mode.lightmode #btn_theme {
+    background-color: #8bac0f;
+}
+
+html.preload * {
+    transition: none !important;
+}
+
+html.konami-mode a,
+html.konami-mode h1,
+html.konami-mode h2 {
+    color: #00ff41;
+    text-shadow: 0 0 5px #00ff41;
+}
+
+@keyframes barrelRoll {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+html.konami-roll body {
+    animation: barrelRoll 1s ease-in-out;
+}
+
+html.konami-roll {
+    overflow: hidden;
+}
+
+html.konami-mode.darkmode #btn-deconnexion {
+    background-color: #121521;
+    color: #00ffcc;
+    border: 2px solid #00ffcc;
+    box-shadow: 0 0 10px rgba(0, 255, 204, 0.4);
+}
+
+html.konami-mode.darkmode #btn-deconnexion:hover {
+    background-color: #ff007f;
+    color: #ffffff;
+    border-color: #ff007f;
+    box-shadow: 0 0 15px #ff007f;
+}
+
+html.konami-mode.lightmode #btn-deconnexion {
+    background-color: #306230;
+    color: #9bbc0f;
+    border: 2px solid #0f380f;
+}
+
+html.konami-mode.lightmode #btn-deconnexion:hover {
+    background-color: #0f380f;
+    color: #9bbc0f;
 }
