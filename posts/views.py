@@ -88,8 +88,8 @@ def modification(request):
         'utilisateur': utilisateur,
     })
 
-def profil(request, user_id):
-    utilisateur = get_object_or_404(Utilisateur, id=user_id)
+def profil(request, pseudo):
+    utilisateur = get_object_or_404(Utilisateur, pseudo=pseudo)
     est_proprio = request.session.get('user_id') == str(utilisateur.id)
     infos = [
     ("Peusdo", utilisateur.pseudo),
