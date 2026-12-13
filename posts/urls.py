@@ -14,6 +14,7 @@ urlpatterns = [
     path('rgpd/', views.rgpd, name='rgpd'),
     path('mentions_legales/', views.mentions_legales, name='mentions_legales'),
     path('plan-du-site/', views.plan_du_site, name='plan_du_site'),
+    path('actualite/', views.actualite, name='actualite'),
     path('inscription/', views.inscription, name='inscription'),
     path('post_create/', views.post_create, name='post_create'),
 ]
