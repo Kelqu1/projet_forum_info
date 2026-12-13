@@ -1554,6 +1554,7 @@ body.darkmode .maj-carte {
 
 .form-commentaire textarea {
     width: 100%;
+    resize: vertical;
     box-sizing: border-box;
 }
 

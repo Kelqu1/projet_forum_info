@@ -89,7 +89,7 @@ def post_display(request,post_id):
             erreur = "Commentaire trop long (2000 caractères maximum)"
         else:
             Commentaire.objects.create(utilisateur=utilisateur, post=post, texte=texte)
-            return redirect(request.path)   # évite le renvoi du formulaire au rechargement
+            return redirect(request.path)
 
     return render(request, 'posts/post_display.html', {
         'post': post,
