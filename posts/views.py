@@ -144,7 +144,7 @@ def modification(request):
             if mdp:
                 utilisateur.mdp = make_password(mdp)
             utilisateur.save()
-            return redirect('profil', user_id=utilisateur.id)
+            return redirect('profil',  pseudo)
 
     return render(request, 'posts/modification.html', {
         'erreur': erreur,
