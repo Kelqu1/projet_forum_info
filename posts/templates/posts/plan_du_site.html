@@ -1,0 +1,29 @@
+{% extends "posts/base.html" %}
+
+{% block title %}Plan du site{% endblock %}
+
+{% block content %}
+<section id="contenu" class="plan-du-site">
+    <h1>Plan du site</h1>
+
+    <nav class="plan-navigation" aria-label="Pages du site">
+        <div class="plan-categorie">
+            <h2>Pages générales</h2>
+            <ul>
+                <li><a href="{% url 'index' %}">Accueil</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <li><a href="{% url 'rgpd' %}">Politique de confidentialité (RGPD)</a></li>
+                <li><a href="{% url 'mentions_legales' %}">Mentions légales</a></li>
+                <li><a href="{% url 'plan_du_site' %}" aria-current="page">Plan du site</a></li>
+            </ul>
+        </div>
+        <div class="plan-categorie">
+            <h2>Compte</h2>
+            <ul>
+                <li><a href="{% url 'creation' %}">Créer un compte</a></li>
+                <li><a href="{% url 'login' %}">Se connecter</a></li>
+            </ul>
+        </div>
+    </nav>
+</section>
+{% endblock %}

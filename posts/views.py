@@ -109,6 +109,9 @@ def rgpd(request):
 def mentions_legales(request):
     return render(request, 'posts/mentions_legales.html')
 
+def plan_du_site(request):
+    return render(request, 'posts/plan_du_site.html')
+
 def inscription(request):
     if request.method == "POST":
         pseudo = request.POST.get("pseudo", "").strip()
