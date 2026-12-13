@@ -4,16 +4,15 @@
 
 {% block content %}
 <section id="contenu">
-    <h1>Mentions légales</h1>
+    <h1 data-langue="mentions.titre">Mentions légales</h1>
 
-    <h2>Éditeur du site</h2>
+    <h2 data-langue="mentions.editeur_titre">Éditeur du site</h2>
     <p>
-        Ce site est un projet étudiant réalisé dans un cadre pédagogique par Hugo L, Tony Y et Christophe R,
-        étudiants à l'ENSISA, Mulhouse.<br>
-        Contact : <a href="{% url 'contact' %}">page de contact</a>
+        <span data-langue="mentions.editeur_texte">Ce site est un projet étudiant réalisé dans un cadre pédagogique par Hugo L, Tony Y et Christophe R, étudiants à l'ENSISA, Mulhouse.</span><br>
+        <span data-langue="mentions.editeur_contact">Contact :</span> <a href="{% url 'contact' %}" data-langue="mentions.editeur_lien">page de contact</a>
     </p>
 
-    <h2>Directeur de la publication</h2>
+    <h2 data-langue="mentions.directeur_titre">Directeur de la publication</h2>
     <p>H LALEVEE</p>
 
     <h2>Hébergement</h2>
@@ -21,26 +20,28 @@
         Le site est hébergé par AlwaysData,
     </p>
 
-    <h2>Propriété intellectuelle</h2>
-    <p>
+    <h2 data-langue="mentions.propriete_titre">Propriété intellectuelle</h2>
+    <p data-langue="mentions.propriete_texte">
         Le code, la structure et les éléments graphiques du site sont la propriété
         de leurs auteurs, sauf mention contraire. Les messages publiés sur le forum
         restent la propriété de leurs auteurs, qui sont responsables de leur contenu.
     </p>
-</section>
+
+    <h2 data-langue="mentions.responsabilite_titre">Responsabilité</h2>
+    <p data-langue="mentions.responsabilite_texte">
         Les éditeurs s'efforcent de fournir des informations exactes mais ne
         garantissent ni l'exactitude ni la disponibilité permanente du site.
         Les contenus publiés par les utilisateurs n'engagent pas les éditeurs.
         Tout contenu illicite peut être signalé via la page de contact.
     </p>
 
-    <h2>Données personnelles et cookies</h2>
+    <h2 data-langue="mentions.donnees_titre">Données personnelles et cookies</h2>
     <p>
-        Les informations sur le traitement des données personnelles sont détaillées
-        dans la page <a href="{% url 'rgpd' %}">RPE</a>. Le site utilise uniquement
-        les cookies nécessaires à son fonctionnement (session, authentification).
+        <span data-langue="mentions.donnees_texte_1">Les informations sur le traitement des données personnelles sont détaillées dans la page</span>
+        <a href="{% url 'rgpd' %}" data-langue="mentions.donnees_lien">RPE</a>.
+        <span data-langue="mentions.donnees_texte_2">Le site utilise uniquement les cookies nécessaires à son fonctionnement (session, authentification).</span>
     </p>
 
-    <p><small>Dernière mise à jour : 13 décembre 2026</small></p>
+    <p><small data-langue="mentions.maj">Dernière mise à jour : 13 décembre 2026</small></p>
 </section>
 {% endblock %}
