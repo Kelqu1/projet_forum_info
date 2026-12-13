@@ -1534,3 +1534,31 @@ body.darkmode .maj-carte {
     background: #2a2c35;
     border-color: #b9d8e6;
 }
+
+.commentaire,
+.form-commentaire {
+    margin: 0 15px 12px;
+    padding: 12px 18px;
+    background: #fafbfe;
+    border: 1px solid #284D9B;
+    border-radius: 8px;
+}
+
+.commentaire .post-infos {
+    margin-bottom: 6px;
+}
+
+.commentaire-vide {
+    margin: 0 15px 12px;
+}
+
+.form-commentaire textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+body.darkmode .commentaire,
+body.darkmode .form-commentaire {
+    background: #2a2c35;
+    border-color: #b9d8e6;
+}

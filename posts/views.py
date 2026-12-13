@@ -1,5 +1,5 @@
 from django.shortcuts import render,get_object_or_404,redirect
-from posts.models import Utilisateur,Post,Topic
+from posts.models import Utilisateur,Post,Topic,Commentaire
 from django.contrib.auth.hashers import make_password, check_password
 from django.db.models import Count,Prefetch
 
@@ -75,7 +75,27 @@ def post_display(request,post_id):
     post = get_object_or_404(
         Post.objects.select_related('utilisateur', 'topic'), id=post_id
     )
-    return render(request, 'posts/post_display.html', {'post': post})
+    commentaires = post.commentaires.select_related('utilisateur').order_by('date_creation')
+    erreur = None
+
+    if request.method == 'POST':
+        uid = request.session.get('user_id')
+        utilisateur = Utilisateur.objects.filter(id=uid).first()
+
+        texte = request.POST.get('texte', '').strip()
+        if not texte:
+            erreur = "Le commentaire ne peut pas être vide"
+        elif len(texte) > 2000:
+            erreur = "Commentaire trop long (2000 caractères maximum)"
+        else:
+            Commentaire.objects.create(utilisateur=utilisateur, post=post, texte=texte)
+            return redirect(request.path)   # évite le renvoi du formulaire au rechargement
+
+    return render(request, 'posts/post_display.html', {
+        'post': post,
+        'commentaires': commentaires,
+        'erreur': erreur,
+    })
 
 def user_login(request):
     if request.method == 'POST':

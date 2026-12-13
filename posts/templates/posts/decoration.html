@@ -1,5 +1,7 @@
 {% extends "posts/base.html" %}
 
+{% load static %}
+
 {% block content %}
 <div id="conteneur_personnalisation">
     <a href="{% url 'profil' utilisateur_connecte.pseudo %}" id="lien_retour">&larr; <span data-langue="theme.retour_profil">Le profil</span></a>

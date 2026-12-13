@@ -1,5 +1,7 @@
 {% extends "posts/base.html" %}
 
+{% block title %}{{ post.titre }}{% endblock %}
+
 {% block content %}
 <section id="contenu">
     <div class="forum_topic">
@@ -8,11 +10,36 @@
         <article class="post-page">
             <h1 class="post-titre">{{ post.titre }}</h1>
             <p class="post-infos">
-                Publié par <a href="{% url 'profil' post.utilisateur.id %}">{{ post.utilisateur.pseudo }}</a>
+                Publié par <a href="{% url 'profil' post.utilisateur.pseudo %}">{{ post.utilisateur.pseudo }}</a>
                 dans {{ post.topic.nom_topic }} • {{ post.date_creation|date:"d/m/Y H:i" }}
             </p>
             <div class="post-texte">{{ post.texte|linebreaks }}</div>
         </article>
+
+        <h2 class="topic-titre">{{ commentaires|length }} commentaire{{ commentaires|length|pluralize }}</h2>
+
+        {% for commentaire in commentaires %}
+        <div class="commentaire">
+            <p class="post-infos">
+                <a href="{% url 'profil' commentaire.utilisateur.pseudo %}">{{ commentaire.utilisateur.pseudo }}</a>
+                • {{ commentaire.date_creation|date:"d/m/Y H:i" }}
+            </p>
+            <div>{{ commentaire.texte|linebreaks }}</div>
+        </div>
+        {% empty %}
+        <p class="commentaire-vide">Aucun commentaire pour le moment. Sois le premier !</p>
+        {% endfor %}
+
+        {% if utilisateur_connecte %}
+        <form method="POST" class="form-commentaire">
+            {% csrf_token %}
+            {% if erreur %}<p class="erreur">{{ erreur }}</p>{% endif %}
+            <p><textarea name="texte" placeholder="Ton commentaire" rows="4" maxlength="2000" required></textarea></p>
+            <button type="submit">Commenter</button>
+        </form>
+        {% else %}
+        <p class="commentaire-vide"><a href="{% url 'login' %}">Connecte-toi</a> pour commenter.</p>
+        {% endif %}
     </div>
 </section>
 {% endblock %}
