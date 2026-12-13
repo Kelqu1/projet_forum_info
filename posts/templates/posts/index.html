@@ -11,7 +11,7 @@
         <ul>
             {% for post in topic.derniers_posts %}
             <li>
-                <a href="#" class="sujet-carte">
+                <a href="{% url 'post_display' post.id %}" class="sujet-carte">
                     <span class="sujet-titre">{{ post.titre }}</span>
                     <span class="sujet-auteur">
                         Publié par {{ post.utilisateur.pseudo }} • {{ post.date_creation|date:"d/m/Y H:i" }}

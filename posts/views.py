@@ -27,6 +27,12 @@ def pseudo_vers_uuid(pseudo):
     #renvoie none si 
     return Utilisateur.objects.filter(pseudo=pseudo).values_list('id', flat=True).first()
 
+def post_display(request,post_id):
+    post = get_object_or_404(
+        Post.objects.select_related('utilisateur', 'topic'), id=post_id
+    )
+    return render(request, 'posts/post_display.html', {'post': post})
+
 def user_login(request):
     if request.method == 'POST':
         pseudo = request.POST.get('pseudo')

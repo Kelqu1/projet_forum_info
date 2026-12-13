@@ -10,6 +10,7 @@ urlpatterns = [
     path('logout/', views.user_logout, name='logout'),
     path('modification/', views.modification, name='modification'),
     path('profil/<uuid:user_id>/', views.profil, name='profil'),
+    path('post/<uuid:post_id>/', views.post_display, name='post_display'),
     path('rgpd/', views.rgpd, name='rgpd'),
     path('mentions_legales/', views.mentions_legales, name='mentions_legales'),
     path('inscription/', views.inscription, name='inscription'),

@@ -1137,3 +1137,33 @@ body.darkmode .btn-scroll {
     background: #b9d8e6;
     color: #1b1b1f;
 }
+
+.post-page {
+    margin: 0 15px 14px;
+    padding: 14px 18px;
+    background: #fafbfe;
+    border: 2px solid #284D9B;
+    border-radius: 8px;
+}
+
+.post-titre {
+    margin-bottom: 6px;
+}
+
+.post-infos {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.post-texte {
+    margin-top: 12px;
+}
+
+body.darkmode .post-page {
+    background: #2a2c35;
+    border-color: #b9d8e6;
+}
+
+body.darkmode .post-infos {
+    color: #aaaaaa;
+}

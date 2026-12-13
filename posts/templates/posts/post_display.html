@@ -1,0 +1,20 @@
+{% extends "posts/base.html" %}
+
+{% block title %}{{ post.titre }}{% endblock %}
+
+{% block content %}
+<section id="contenu">
+    <div class="forum_topic">
+        <p><a href="{% url 'index' %}">← Retour aux sujets</a></p>
+
+        <article class="post-page">
+            <h1 class="post-titre">{{ post.titre }}</h1>
+            <p class="post-infos">
+                Publié par <a href="{% url 'profil' post.utilisateur.id %}">{{ post.utilisateur.pseudo }}</a>
+                dans {{ post.topic.nom_topic }} • {{ post.date_creation|date:"d/m/Y H:i" }}
+            </p>
+            <div class="post-texte">{{ post.texte|linebreaks }}</div>
+        </article>
+    </div>
+</section>
+{% endblock %}
