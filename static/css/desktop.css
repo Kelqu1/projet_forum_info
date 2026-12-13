@@ -126,6 +126,88 @@ nav,#contenu{
     margin:auto;
 }
 
+.plan-du-site {
+    min-height: calc(100vh - 180px);
+    box-sizing: border-box;
+}
+
+.plan-du-site > h1 {
+    max-width: 900px;
+    margin: 10px auto 24px;
+    padding: 0 20px;
+    text-align: left;
+}
+
+.plan-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 900px;
+    height: auto;
+    margin: 0 auto;
+    padding: 0 20px 20px;
+    font-weight: normal;
+}
+
+.plan-categorie {
+    box-sizing: border-box;
+    background: #fafbfe;
+    border: 2px solid #284D9B;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.plan-categorie h2 {
+    margin-bottom: 14px;
+    color: #284D9B;
+}
+
+.plan-categorie ul {
+    display: grid;
+    gap: 8px;
+    padding: 0 !important;
+}
+
+.plan-categorie li {
+    width: 100%;
+}
+
+.plan-categorie a,
+.plan-categorie .plan-bouton {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    padding: 11px 14px;
+    border-radius: 6px;
+    background: #e8eefb;
+    line-height: 20px;
+    text-align: left;
+}
+
+.plan-categorie a:hover,
+.plan-categorie .plan-bouton:hover {
+    background: #284D9B;
+    color: #FFFFFF !important;
+    text-decoration: none;
+}
+
+.plan-categorie [aria-current="page"] {
+    border-left: 4px solid #284D9B;
+}
+
+.plan-categorie form {
+    margin: 0;
+}
+
+.plan-bouton {
+    border: 0;
+    color: #284D9B;
+    cursor: pointer;
+    font-weight: bold;
+}
+
 header a{
     color : rgb(255,255,255);
     text-decoration: none;
@@ -503,6 +585,27 @@ html.darkmode #contenu a {
 
 html.darkmode #contenu a:hover {
     color: #ffffff;
+}
+
+html.darkmode .plan-categorie {
+    background: #35353c;
+    border-color: #b9d8e6;
+}
+
+html.darkmode .plan-categorie h2 {
+    color: #b9d8e6;
+}
+
+html.darkmode .plan-categorie a,
+html.darkmode .plan-categorie .plan-bouton {
+    background: #29292e;
+    color: #b9d8e6;
+}
+
+html.darkmode .plan-categorie a:hover,
+html.darkmode .plan-categorie .plan-bouton:hover {
+    background: #284D9B;
+    color: #ffffff !important;
 }
 
 html.darkmode #conteneur_modif_profil > h1,
