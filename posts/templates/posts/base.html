@@ -45,15 +45,15 @@
                 {% csrf_token %}
                 <button type="submit" id="btn-deconnexion">⏻</button>
             </form>
-            <nav>
-                <a href="{% url 'index' %}" data-langue="nav.discussions">Page d'acceuil</a>
+           <nav>
+                <a href="{% url 'index' %}" data-langue="nav.discussions">Page d'accueil</a>
                 <a href="{% url 'actualite'%}" data-langue="nav.actualites">Actualités</a>
                 <a href="{% url 'contact' %}" data-langue="nav.contact">Contact</a>
             </nav>
 
             {% else %}
             <nav>
-                <a href="{% url 'index' %}" data-langue="nav.discussions">Page d'acceuil</a>
+                <a href="{% url 'index' %}" data-langue="nav.discussions">Page d'accueil</a>
                 <a href="{% url 'actualite'%}" data-langue="nav.actualites">Actualités</a>
                 <a href="{% url 'contact' %}" data-langue="nav.contact">Contact</a>
                 <a href="{% url 'creation' %}" data-langue="nav.inscription">Créer un compte</a>

@@ -5,40 +5,46 @@
 {% block content %}
 <section id="contenu">
     <div class="forum_topic">
-        <p><a href="{% url 'index' %}">← Retour aux sujets</a></p>
+        <p><a href="{% url 'index' %}" data-langue="post_detail.retour">← Retour aux sujets</a></p>
 
         <article class="post-page">
             <h1 class="post-titre">{{ post.titre }}</h1>
             <p class="post-infos">
-                Publié par <a href="{% url 'profil' post.utilisateur.pseudo %}">{{ post.utilisateur.pseudo }}</a>
-                dans {{ post.topic.nom_topic }} • {{ post.date_creation|date:"d/m/Y H:i" }}
+                <span data-langue="post_detail.publie_par">Publié par</span> <a href="{% url 'profil' post.utilisateur.pseudo %}">{{ post.utilisateur.pseudo }}</a>
+                <span data-langue="post_detail.dans">dans</span> {{ post.topic.nom_topic }} • {{ post.date_creation|date:"d/m/Y H:i" }}
             </p>
             <div class="post-texte">{{ post.texte|linebreaks }}</div>
         </article>
 
-        <h2 class="topic-titre">{{ commentaires|length }} commentaire{{ commentaires|length|pluralize }}</h2>
+        <h2 class="topic-titre">
+            <span>{{ commentaires|length }}</span> 
+            <span data-langue="post_detail.commentaires_label">commentaire{{ commentaires|length|pluralize }}</span>
+        </h2>
 
         {% for commentaire in commentaires %}
         <div class="commentaire">
             <p class="post-infos">
                 <a href="{% url 'profil' commentaire.utilisateur.pseudo %}">{{ commentaire.utilisateur.pseudo }}</a>
-                • {{ commentaire.date_creation|date:"d/m/Y H:i" }}
+                - {{ commentaire.date_creation|date:"d/m/Y H:i" }}
             </p>
             <div>{{ commentaire.texte|linebreaks }}</div>
         </div>
         {% empty %}
-        <p class="commentaire-vide">Aucun commentaire pour le moment. Sois le premier !</p>
+        <p class="commentaire-vide" data-langue="post_detail.aucun_commentaire">Aucun commentaire pour le moment. Sois le premier !</p>
         {% endfor %}
 
         {% if utilisateur_connecte %}
         <form method="POST" class="form-commentaire">
             {% csrf_token %}
             {% if erreur %}<p class="erreur">{{ erreur }}</p>{% endif %}
-            <p><textarea name="texte" placeholder="Ton commentaire" rows="4" maxlength="2000" required></textarea></p>
-            <button type="submit">Commenter</button>
+            <p><textarea name="texte" data-langue="post_detail.commentaire_ph" placeholder="Ton commentaire" rows="4" maxlength="2000" required></textarea></p>
+            <button type="submit" data-langue="post_detail.commenter_btn">Commenter</button>
         </form>
         {% else %}
-        <p class="commentaire-vide"><a href="{% url 'login' %}">Connecte-toi</a> pour commenter.</p>
+        <p class="commentaire-vide">
+            <a href="{% url 'login' %}" data-langue="post_detail.connecte_toi">Connecte-toi</a> 
+            <span data-langue="post_detail.pour_commenter">pour commenter.</span>
+        </p>
         {% endif %}
     </div>
 </section>

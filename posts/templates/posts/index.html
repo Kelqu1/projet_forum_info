@@ -14,9 +14,12 @@
                 <a href="{% url 'post_display' post.id %}" class="sujet-carte">
                     <span class="sujet-titre">{{ post.titre }}</span>
                     <span class="sujet-auteur">
-                        Publié par {{ post.utilisateur.pseudo }} • {{ post.date_creation|date:"d/m/Y H:i" }}
+                        <span data-langue="index.publie_par">Publié par</span> {{ post.utilisateur.pseudo }} • {{ post.date_creation|date:"d/m/Y H:i" }}
                     </span>
-                    <span class="sujet-reponses">{{ post.nb_reponses }} réponse{{ post.nb_reponses|pluralize }}</span>
+                    <span class="sujet-reponses">
+                        <span>{{ post.nb_reponses }}</span> 
+                        <span data-langue="index.reponses_label">réponse{{ post.nb_reponses|pluralize }}</span>
+                    </span>
                 </a>
             </li>
             {% endfor %}
@@ -24,11 +27,11 @@
     </div>
     {% endif %}
     {% empty %}
-    <p>Aucun topic pour le moment.</p>
+    <p data-langue="index.aucun_topic">Aucun topic pour le moment.</p>
     {% endfor %}
     <a href="#header" class="btn-scroll" id="lien-haut" aria-label="Remonter en haut">↑</a>
     <a href="#bas de page reel" class="btn-scroll" id="lien-bas" aria-label="Descendre en bas">↓</a>
-    <a href="{% url 'post_create' %}" type="button"  id="btn-ajout" aria-label="Nouveau sujet">+</a>
+    <a href="{% url 'post_create' %}" type="button" id="btn-ajout" aria-label="Nouveau sujet">+</a>
 </section>
 <text id="bas de page reel"></text>
 {% endblock %}
