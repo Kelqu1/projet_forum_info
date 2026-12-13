@@ -1254,9 +1254,7 @@ html {
     transition: all 0.2s ease;
     font-size: 28px;
     font-weight: bold;
-    line-height: 0;
-    z-index: 1000;
-}
+    line-height: 0;}
 
 #lien-haut {
     left: 20px;
@@ -1356,6 +1354,77 @@ body.darkmode .post-infos {
     height: 80px;
     object-fit: cover;
     border-radius: 50%;
+}
+
+#btn-ajout {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    box-sizing: border-box;
+    padding: 0;
+    border-radius: 12px;
+    background-color: lightgray;
+    color: #000000;
+    border: 1.5px solid #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 0;
+}
+
+#btn-ajout:hover {
+    background-color: #bcbcbc;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+html.darkmode #btn-ajout {
+    background-color: #1b1b1f;
+    color: #b9d8e6;
+    border-color: #b9d8e6;
+}
+
+html.darkmode #btn-ajout:hover {
+    background-color: #2b353b;
+    color: #ffffff;
+    border-color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+html.konami-mode.lightmode #btn-ajout {
+    background-color: #9bbc0f;
+    color: #0f380f;
+    border: 2px solid #0f380f;
+    text-shadow: none;
+}
+
+html.konami-mode.lightmode #btn-ajout:hover {
+    background-color: #306230;
+    color: #9bbc0f;
+    border-color: #0f380f;
+}
+
+html.konami-mode.darkmode #btn-ajout {
+    background-color: #090a0f;
+    color: #00ffcc;
+    border: 1.5px solid #00ffcc;
+    box-shadow: 0 0 8px rgba(0, 255, 204, 0.4);
+    text-shadow: none;
+}
+
+html.konami-mode.darkmode #btn-ajout:hover {
+    background-color: #ff007f;
+    color: #ffffff;
+    border-color: #ff007f;
+    box-shadow: 0 0 12px #ff007f;
 }
 
 html.konami-mode.darkmode .plan-categorie {

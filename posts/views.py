@@ -27,6 +27,50 @@ def pseudo_vers_uuid(pseudo):
     #renvoie none si 
     return Utilisateur.objects.filter(pseudo=pseudo).values_list('id', flat=True).first()
 
+def post_create(request):
+    user_id = request.session.get("user_id")
+
+    if not user_id:
+        return redirect("login")
+
+    utilisateur = get_object_or_404(Utilisateur, id=user_id)
+    topics = Topic.objects.all()
+
+    if request.method == 'POST':
+        titre = request.POST.get('titre', '').strip()
+        texte = request.POST.get('texte', '').strip()
+        topic_id = request.POST.get('topic', '')
+        erreur = None
+
+        if not titre or not texte or not topic_id:
+            erreur = "Tous les champs sont obligatoires."
+        elif len(titre) > 200:
+            erreur = "Le titre ne peut pas dépasser 200 caractères."
+
+        if not erreur:
+            topic = get_object_or_404(Topic, id=topic_id)
+
+            post = Post.objects.create(
+                titre=titre,
+                texte=texte,
+                topic=topic,
+                utilisateur=utilisateur
+            )
+
+            return redirect('post_display', post_id=post.id)
+
+        return render(request, 'posts/post_creation.html', {
+            'topics': topics,
+            'erreur': erreur,
+            'titre': titre,
+            'texte': texte,
+            'topic_id': topic_id
+        })
+
+    return render(request, 'posts/post_creation.html', {
+        'topics': topics
+    })
+
 def post_display(request,post_id):
     post = get_object_or_404(
         Post.objects.select_related('utilisateur', 'topic'), id=post_id
@@ -163,4 +207,3 @@ def inscription(request):
         return redirect("index")
 
     return render(request, "posts/creation.html")
-
