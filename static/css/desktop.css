@@ -1117,25 +1117,106 @@ html {
 
 .btn-scroll {
     position: fixed;
-    left: 15px;
-    z-index: 10;
+    bottom: 70px;
     width: 40px;
     height: 40px;
     line-height: 40px;
     text-align: center;
-    border-radius: 50%;
+    border-radius: 0;
     background: #284D9B;
     color: #ffffff;
     text-decoration: none;
     font-size: 1.3rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
 }
 
-#lien-haut { top: 15px; }
-#lien-bas  { bottom: 70px; }          /* au-dessus du footer de 50px */
+#lien-haut,
+#lien-bas {
+    position: fixed;
+    bottom: 80px;
+    width: 40px;
+    height: 40px;
+    box-sizing: border-box;
+    padding: 0;
+    border-radius: 50%;
+    background-color: lightgray;
+    color: #000000;
+    border: 1.5px solid #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 0;
+    z-index: 1000;
+}
 
-body.darkmode .btn-scroll {
-    background: #b9d8e6;
-    color: #1b1b1f;
+#lien-haut {
+    left: 20px;
+}
+
+#lien-bas {
+    left: 70px;
+}
+
+#lien-haut:hover,
+#lien-bas:hover {
+    background-color: #bcbcbc;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+html.darkmode #lien-haut,
+html.darkmode #lien-bas {
+    background-color: #1b1b1f;
+    color: #b9d8e6;
+    border-color: #b9d8e6;
+}
+
+html.darkmode #lien-haut:hover,
+html.darkmode #lien-bas:hover {
+    background-color: #2b353b;
+    color: #ffffff;
+    border-color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+html.konami-mode.lightmode #lien-haut,
+html.konami-mode.lightmode #lien-bas {
+    background-color: #9bbc0f;
+    color: #0f380f;
+    border: 2px solid #0f380f;
+    text-shadow: none;
+}
+
+html.konami-mode.lightmode #lien-haut:hover,
+html.konami-mode.lightmode #lien-bas:hover {
+    background-color: #306230;
+    color: #9bbc0f;
+    border-color: #0f380f;
+}
+
+html.konami-mode.darkmode #lien-haut,
+html.konami-mode.darkmode #lien-bas {
+    background-color: #090a0f;
+    color: #00ffcc;
+    border: 1.5px solid #00ffcc;
+    box-shadow: 0 0 8px rgba(0, 255, 204, 0.4);
+    text-shadow: none;
+}
+
+html.konami-mode.darkmode #lien-haut:hover,
+html.konami-mode.darkmode #lien-bas:hover {
+    background-color: #ff007f;
+    color: #ffffff;
+    border-color: #ff007f;
+    box-shadow: 0 0 12px #ff007f;
 }
 
 .post-page {
