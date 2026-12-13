@@ -5,9 +5,9 @@
 {% block content %}
 <section id="contenu">
     {% for topic in topics %}
-    {% if topic.derniers_posts %}
     <div class="forum_topic">
         <h2 class="topic-titre">{{ topic.nom_topic }}</h2>
+        {% if topic.derniers_posts %}
         <ul>
             {% for post in topic.derniers_posts %}
             <li>
