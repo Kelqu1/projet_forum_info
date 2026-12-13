@@ -4,24 +4,24 @@
 
 {% block content %}
 <section id="contenu" class="plan-du-site">
-    <h1>Plan du site</h1>
+    <h1 data-langue="plan.titre">Plan du site</h1>
 
     <nav class="plan-navigation" aria-label="Pages du site">
         <div class="plan-categorie">
-            <h2>Pages générales</h2>
+            <h2 data-langue="plan.pages_generales">Pages générales</h2>
             <ul>
-                <li><a href="{% url 'index' %}">Accueil</a></li>
-                <li><a href="{% url 'contact' %}">Contact</a></li>
-                <li><a href="{% url 'rgpd' %}">Politique de confidentialité (RGPD)</a></li>
-                <li><a href="{% url 'mentions_legales' %}">Mentions légales</a></li>
-                <li><a href="{% url 'plan_du_site' %}" aria-current="page">Plan du site</a></li>
+                <li><a href="{% url 'index' %}" data-langue="plan.accueil">Accueil</a></li>
+                <li><a href="{% url 'contact' %}" data-langue="plan.contact">Contact</a></li>
+                <li><a href="{% url 'rgpd' %}" data-langue="plan.rgpd">Politique de confidentialité (RGPD)</a></li>
+                <li><a href="{% url 'mentions_legales' %}" data-langue="plan.mentions">Mentions légales</a></li>
+                <li><a href="{% url 'plan_du_site' %}" aria-current="page" data-langue="plan.plan_site">Plan du site</a></li>
             </ul>
         </div>
         <div class="plan-categorie">
-            <h2>Compte</h2>
+            <h2 data-langue="plan.compte">Compte</h2>
             <ul>
-                <li><a href="{% url 'creation' %}">Créer un compte</a></li>
-                <li><a href="{% url 'login' %}">Se connecter</a></li>
+                <li><a href="{% url 'creation' %}" data-langue="plan.inscription">Créer un compte</a></li>
+                <li><a href="{% url 'login' %}" data-langue="plan.connexion">Se connecter</a></li>
             </ul>
         </div>
     </nav>

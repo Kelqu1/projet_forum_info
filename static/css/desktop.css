@@ -1211,8 +1211,6 @@ html.konami-mode.lightmode #btn-deconnexion:hover {
     color: #9bbc0f;
 }
 
-
-/* ===== Boutons haut / bas de page (ancres) ===== */
 html {
     scroll-behavior: smooth;
 }
@@ -1254,107 +1252,11 @@ html {
     transition: all 0.2s ease;
     font-size: 28px;
     font-weight: bold;
-    line-height: 0;}
-
-#lien-haut {
-    left: 20px;
+    line-height: 0;
 }
 
-#lien-bas {
-    left: 70px;
-}
-
-#lien-haut:hover,
-#lien-bas:hover {
-    background-color: #bcbcbc;
-    transform: translateY(-3px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
-html.darkmode #lien-haut,
-html.darkmode #lien-bas {
-    background-color: #1b1b1f;
-    color: #b9d8e6;
-    border-color: #b9d8e6;
-}
-
-html.darkmode #lien-haut:hover,
-html.darkmode #lien-bas:hover {
-    background-color: #2b353b;
-    color: #ffffff;
-    border-color: #ffffff;
-    transform: translateY(-3px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-}
-
-html.konami-mode.lightmode #lien-haut,
-html.konami-mode.lightmode #lien-bas {
-    background-color: #9bbc0f;
-    color: #0f380f;
-    border: 2px solid #0f380f;
-    text-shadow: none;
-}
-
-html.konami-mode.lightmode #lien-haut:hover,
-html.konami-mode.lightmode #lien-bas:hover {
-    background-color: #306230;
-    color: #9bbc0f;
-    border-color: #0f380f;
-}
-
-html.konami-mode.darkmode #lien-haut,
-html.konami-mode.darkmode #lien-bas {
-    background-color: #090a0f;
-    color: #00ffcc;
-    border: 1.5px solid #00ffcc;
-    box-shadow: 0 0 8px rgba(0, 255, 204, 0.4);
-    text-shadow: none;
-}
-
-html.konami-mode.darkmode #lien-haut:hover,
-html.konami-mode.darkmode #lien-bas:hover {
-    background-color: #ff007f;
-    color: #ffffff;
-    border-color: #ff007f;
-    box-shadow: 0 0 12px #ff007f;
-}
-
-.post-page {
-    margin: 0 15px 14px;
-    padding: 14px 18px;
-    background: #fafbfe;
-    border: 2px solid #284D9B;
-    border-radius: 8px;
-}
-
-.post-titre {
-    margin-bottom: 6px;
-}
-
-.post-infos {
-    font-size: 0.85rem;
-    color: #666;
-}
-
-.post-texte {
-    margin-top: 12px;
-}
-
-body.darkmode .post-page {
-    background: #2a2c35;
-    border-color: #b9d8e6;
-}
-
-body.darkmode .post-infos {
-    color: #aaaaaa;
-}
-
-#banniere img {
-    width: 80px;
-    height: 80px;
-    object-fit: cover;
-    border-radius: 50%;
-}
+#lien-haut { left: 20px; }
+#lien-bas { left: 70px; }
 
 #btn-ajout {
     position: fixed;
@@ -1379,18 +1281,147 @@ body.darkmode .post-infos {
     line-height: 0;
 }
 
+#lien-haut:hover,
+#lien-bas:hover,
 #btn-ajout:hover {
     background-color: #bcbcbc;
     transform: translateY(-3px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
+#banniere img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.post-page,
+.maj-carte,
+.commentaire,
+.form-commentaire {
+    width: auto;
+    margin: 0 15px 14px;
+    padding: 14px 18px;
+    background: #fafbfe;
+    border: 2px solid #284D9B;
+    border-radius: 8px;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.commentaire,
+.form-commentaire {
+    margin-bottom: 12px;
+    padding: 12px 18px;
+    border-width: 1px;
+}
+
+.post-titre { margin-bottom: 6px; }
+.post-infos { font-size: 0.85rem; color: #666; }
+.post-texte { margin-top: 12px; }
+.commentaire .post-infos { margin-bottom: 6px; }
+.commentaire-vide { margin: 0 15px 12px; }
+.maj-intro { margin: 0 15px 20px; }
+.maj-carte { margin-bottom: 16px; }
+.maj-carte h2 { margin-bottom: 10px; font-size: 1.15rem; }
+.maj-carte ul { list-style: none; padding: 0; margin: 0; }
+.maj-carte li { margin-bottom: 8px; }
+
+.maj-tag {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.maj-tag.nouveau { background: #2e7d32; }
+.maj-tag.amelio  { background: #284D9B; }
+.maj-tag.fix     { background: #b26a00; }
+
+#bloc_formulaire_contact select {
+    width: 75%;
+    padding: 12px;
+    background-color: #36363a;
+    border: 1px solid #55555a;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 1.4rem;
+    cursor: pointer;
+    box-sizing: content-box;
+}
+
+#bloc_formulaire_contact select option {
+    background-color: #2b2b2e;
+    color: #ffffff;
+}
+
+.form-commentaire textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    background-color: #e8eefb;
+    border: 1.5px solid #284D9B;
+    border-radius: 6px;
+    color: #000000;
+    font-size: 1.35rem;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.form-commentaire button[type="submit"] {
+    background-color: #284D9B;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 1.4rem;
+    padding: 10px 28px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.form-commentaire button[type="submit"]:hover {
+    background-color: #1c3873;
+    transform: translateY(-2px);
+}
+
+.carte_categorie button[name="supprimer"] {
+    background-color: #c0392b;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 1.4rem;
+    padding: 10px 26px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.carte_categorie button[name="supprimer"]:hover {
+    background-color: #a93226;
+    transform: translateY(-2px);
+}
+
+.carte_categorie button[name="supprimer"]:active {
+    transform: scale(0.96);
+}
+
+/* Mode sombre standard */
+html.darkmode #lien-haut,
+html.darkmode #lien-bas,
 html.darkmode #btn-ajout {
     background-color: #1b1b1f;
     color: #b9d8e6;
     border-color: #b9d8e6;
 }
 
+html.darkmode #lien-haut:hover,
+html.darkmode #lien-bas:hover,
 html.darkmode #btn-ajout:hover {
     background-color: #2b353b;
     color: #ffffff;
@@ -1399,19 +1430,43 @@ html.darkmode #btn-ajout:hover {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
 }
 
-html.konami-mode.lightmode #btn-ajout {
-    background-color: #9bbc0f;
-    color: #0f380f;
-    border: 2px solid #0f380f;
-    text-shadow: none;
+html.darkmode .post-page,
+html.darkmode .maj-carte,
+html.darkmode .commentaire,
+html.darkmode .form-commentaire,
+body.darkmode .post-page,
+body.darkmode .maj-carte,
+body.darkmode .commentaire,
+body.darkmode .form-commentaire {
+    background-color: #2a2c35;
+    border-color: #b9d8e6;
 }
 
-html.konami-mode.lightmode #btn-ajout:hover {
-    background-color: #306230;
-    color: #9bbc0f;
-    border-color: #0f380f;
+html.darkmode .post-infos,
+body.darkmode .post-infos {
+    color: #aaaaaa;
 }
 
+html.darkmode .form-commentaire textarea,
+body.darkmode .form-commentaire textarea {
+    background-color: #1b1b1f;
+    border-color: #55555a;
+    color: #eeeeee;
+}
+
+html.darkmode .form-commentaire button[type="submit"],
+body.darkmode .form-commentaire button[type="submit"] {
+    background-color: #b2c5c7;
+    color: #000000;
+}
+
+html.darkmode .form-commentaire button[type="submit"]:hover,
+body.darkmode .form-commentaire button[type="submit"]:hover {
+    background-color: #9cb2b5;
+}
+
+html.konami-mode.darkmode #lien-haut,
+html.konami-mode.darkmode #lien-bas,
 html.konami-mode.darkmode #btn-ajout {
     background-color: #090a0f;
     color: #00ffcc;
@@ -1420,6 +1475,8 @@ html.konami-mode.darkmode #btn-ajout {
     text-shadow: none;
 }
 
+html.konami-mode.darkmode #lien-haut:hover,
+html.konami-mode.darkmode #lien-bas:hover,
 html.konami-mode.darkmode #btn-ajout:hover {
     background-color: #ff007f;
     color: #ffffff;
@@ -1458,13 +1515,116 @@ html.konami-mode.darkmode .plan-categorie [aria-current="page"] {
     border-left: 4px solid #00ffcc;
 }
 
+html.konami-mode.darkmode #bloc_formulaire_contact select,
+html.konami-mode.darkmode #bloc_formulaire_contact input,
+html.konami-mode.darkmode #bloc_formulaire_contact textarea,
+html.konami-mode.darkmode .form-commentaire textarea,
+html.konami-mode.darkmode #bloc_formulaire_conexion input[type="text"],
+html.konami-mode.darkmode #bloc_formulaire_conexion input[type="password"],
+html.konami-mode.darkmode #bloc_formulaire_inscription input[type="text"],
+html.konami-mode.darkmode #bloc_formulaire_inscription input[type="email"],
+html.konami-mode.darkmode #bloc_formulaire_inscription input[type="password"],
+html.konami-mode.darkmode .champ_param input {
+    background-color: #090a0f;
+    border: 1px solid #00ffcc;
+    color: #00ffcc;
+}
+
+html.konami-mode.darkmode #bloc_formulaire_contact select option {
+    background-color: #121521;
+    color: #00ffcc;
+}
+
+html.konami-mode.darkmode #bloc_formulaire_conexion input::placeholder,
+html.konami-mode.darkmode #bloc_formulaire_inscription input::placeholder,
+html.konami-mode.darkmode .champ_param input::placeholder {
+    color: rgba(0, 255, 204, 0.55);
+}
+
+html.konami-mode.darkmode #bloc_formulaire_inscription .indication { color: #e0fbfc; }
+html.konami-mode.darkmode #bloc_formulaire_inscription input[type="checkbox"] { accent-color: #00ffcc; }
+
+html.konami-mode.darkmode #bloc_formulaire_conexion a,
+html.konami-mode.darkmode #bloc_formulaire_inscription a {
+    color: #ff007f;
+}
+
+html.konami-mode.darkmode #bloc_formulaire_conexion a:hover,
+html.konami-mode.darkmode #bloc_formulaire_inscription a:hover {
+    color: #00ffcc;
+    text-shadow: 0 0 8px #00ffcc;
+}
+
+html.konami-mode.darkmode .carte_entete {
+    background-color: #090a0f;
+    border-bottom: 1px solid #ff007f;
+}
+
+html.konami-mode.darkmode .ligne_param { border-bottom-color: rgba(0, 255, 204, 0.3); }
+html.konami-mode.darkmode .ligne_param label { color: #00ffcc; }
+
+html.konami-mode.darkmode .form-commentaire button[type="submit"] {
+    background-color: #00ffcc;
+    color: #090a0f;
+    box-shadow: 0 0 10px #00ffcc;
+}
+
+html.konami-mode.darkmode .form-commentaire button[type="submit"]:hover {
+    background-color: #ff007f;
+    color: #ffffff;
+    box-shadow: 0 0 15px #ff007f;
+}
+
+html.konami-mode.darkmode .carte_categorie button[name="supprimer"] {
+    background-color: transparent;
+    color: #ff007f;
+    border: 1.5px solid #ff007f;
+    box-shadow: 0 0 8px rgba(255, 0, 127, 0.4);
+}
+
+html.konami-mode.darkmode .carte_categorie button[name="supprimer"]:hover {
+    background-color: #ff007f;
+    color: #ffffff;
+    box-shadow: 0 0 15px #ff007f;
+}
+
+html.konami-mode.lightmode a,
+html.konami-mode.lightmode h1,
+html.konami-mode.lightmode h2 {
+    color: #0f380f;
+    text-shadow: none;
+}
+
+html.konami-mode.lightmode header a,
+html.konami-mode.lightmode footer a {
+    color: #9bbc0f;
+}
+
+html.konami-mode.lightmode #lien-haut,
+html.konami-mode.lightmode #lien-bas,
+html.konami-mode.lightmode #btn-ajout {
+    background-color: #9bbc0f;
+    color: #0f380f;
+    border: 2px solid #0f380f;
+    text-shadow: none;
+}
+
+html.konami-mode.lightmode #lien-haut:hover,
+html.konami-mode.lightmode #lien-bas:hover,
+html.konami-mode.lightmode #btn-ajout:hover {
+    background-color: #306230;
+    color: #9bbc0f;
+    border-color: #0f380f;
+}
+
 html.konami-mode.lightmode .plan-categorie {
     background-color: #306230;
     border: 3px solid #0f380f;
     box-shadow: none;
 }
 
-html.konami-mode.lightmode .plan-categorie h2 {
+html.konami-mode.lightmode .plan-categorie h2,
+html.konami-mode.lightmode .carte_entete h2 {
     color: #9bbc0f;
     text-shadow: none;
 }
@@ -1488,78 +1648,102 @@ html.konami-mode.lightmode .plan-categorie [aria-current="page"] {
     border-left: 6px solid #0f380f;
 }
 
-.maj-intro {
-    margin: 0 15px 20px;
+html.konami-mode.lightmode .sujet-carte,
+html.konami-mode.lightmode .maj-carte,
+html.konami-mode.lightmode .post-page,
+html.konami-mode.lightmode .commentaire,
+html.konami-mode.lightmode .form-commentaire {
+    background-color: #7a9c0f;
+    color: #0f380f;
+    border: 3px solid #0f380f;
+    box-shadow: none;
 }
 
-.maj-carte {
-    margin: 0 15px 16px;
-    padding: 14px 18px;
-    background: #fafbfe;
-    border: 2px solid #284D9B;
-    border-radius: 8px;
+html.konami-mode.lightmode .sujet-auteur,
+html.konami-mode.lightmode .post-infos {
+    color: #1e461e;
 }
 
-.maj-carte h2 {
-    margin-bottom: 10px;
-    font-size: 1.15rem;
+html.konami-mode.lightmode .sujet-reponses {
+    background-color: #0f380f;
+    color: #9bbc0f;
+    border: 1px solid #0f380f;
 }
 
-.maj-carte ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+html.konami-mode.lightmode .sujet-carte:hover {
+    background-color: #306230;
+    color: #9bbc0f;
+    box-shadow: none;
 }
 
-.maj-carte li {
-    margin-bottom: 8px;
+html.konami-mode.lightmode .sujet-carte:hover .sujet-auteur { color: #9bbc0f; }
+html.konami-mode.lightmode .sujet-carte:hover .sujet-reponses {
+    background-color: #9bbc0f;
+    color: #0f380f;
 }
 
-.maj-tag {
-    display: inline-block;
-    margin-right: 6px;
-    padding: 1px 8px;
-    border-radius: 10px;
-    font-size: 0.75rem;
+html.konami-mode.lightmode #bloc_formulaire_contact select,
+html.konami-mode.lightmode #bloc_formulaire_contact input,
+html.konami-mode.lightmode #bloc_formulaire_contact textarea,
+html.konami-mode.lightmode .form-commentaire textarea,
+html.konami-mode.lightmode #bloc_formulaire_conexion input[type="text"],
+html.konami-mode.lightmode #bloc_formulaire_conexion input[type="password"],
+html.konami-mode.lightmode #bloc_formulaire_inscription input[type="text"],
+html.konami-mode.lightmode #bloc_formulaire_inscription input[type="email"],
+html.konami-mode.lightmode #bloc_formulaire_inscription input[type="password"],
+html.konami-mode.lightmode .champ_param input {
+    background-color: #9bbc0f;
+    border: 2px solid #0f380f;
+    color: #0f380f;
+}
+
+html.konami-mode.lightmode #bloc_formulaire_contact select option {
+    background-color: #8bac0f;
+    color: #0f380f;
+}
+
+html.konami-mode.lightmode input::placeholder,
+html.konami-mode.lightmode textarea::placeholder {
+    color: #306230;
+}
+
+html.konami-mode.lightmode #bloc_formulaire_inscription .indication,
+html.konami-mode.lightmode .ligne_param label {
+    color: #0f380f;
+}
+
+html.konami-mode.lightmode #bloc_formulaire_inscription input[type="checkbox"] { accent-color: #0f380f; }
+
+html.konami-mode.lightmode #bloc_formulaire_conexion a,
+html.konami-mode.lightmode #bloc_formulaire_inscription a {
+    color: #0f380f;
     font-weight: bold;
-    text-transform: uppercase;
-    color: #ffffff;
+    text-decoration: underline;
+    text-shadow: none;
 }
 
-.maj-tag.nouveau { background: #2e7d32; }
-.maj-tag.amelio  { background: #284D9B; }
-.maj-tag.fix     { background: #b26a00; }
-
-body.darkmode .maj-carte {
-    background: #2a2c35;
-    border-color: #b9d8e6;
+html.konami-mode.lightmode #bloc_formulaire_conexion a:hover,
+html.konami-mode.lightmode #bloc_formulaire_inscription a:hover {
+    background-color: #0f380f;
+    color: #9bbc0f;
 }
 
-.commentaire,
-.form-commentaire {
-    margin: 0 15px 12px;
-    padding: 12px 18px;
-    background: #fafbfe;
-    border: 1px solid #284D9B;
-    border-radius: 8px;
+html.konami-mode.lightmode .carte_entete {
+    background-color: #0f380f;
+    border-bottom: 2px solid #0f380f;
 }
 
-.commentaire .post-infos {
-    margin-bottom: 6px;
+html.konami-mode.lightmode .ligne_param { border-bottom-color: #0f380f; }
+
+html.konami-mode.lightmode .form-commentaire button[type="submit"],
+html.konami-mode.lightmode .carte_categorie button[name="supprimer"] {
+    background-color: #0f380f;
+    color: #9bbc0f;
+    border: 2px solid #0f380f;
 }
 
-.commentaire-vide {
-    margin: 0 15px 12px;
-}
-
-.form-commentaire textarea {
-    width: 100%;
-    resize: vertical;
-    box-sizing: border-box;
-}
-
-body.darkmode .commentaire,
-body.darkmode .form-commentaire {
-    background: #2a2c35;
-    border-color: #b9d8e6;
+html.konami-mode.lightmode .form-commentaire button[type="submit"]:hover,
+html.konami-mode.lightmode .carte_categorie button[name="supprimer"]:hover {
+    background-color: #9bbc0f;
+    color: #0f380f;
 }

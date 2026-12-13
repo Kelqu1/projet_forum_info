@@ -1,4 +1,3 @@
-
 {% extends "posts/base.html" %}
 
 {% block title %}Créer un sujet{% endblock %}
@@ -7,7 +6,7 @@
 <section id="formulaire_contact">
     <div id="bloc_formulaire_contact">
 
-        <h1>Créer un nouveau sujet :</h1>
+        <h1 data-langue="nouveau_sujet.titre">Créer un nouveau sujet :</h1>
 
         <form method="POST">
             {% csrf_token %}
@@ -15,13 +14,13 @@
                 <p class="erreur">{{ erreur }}</p>
             {% endif %}
             <p>
-                <label for="titre">Titre :</label>
-                <input type="text" id="titre" name="titre" maxlength="200" placeholder="Titre de votre sujet" value="{{ titre }}" required/>
+                <label for="titre" data-langue="nouveau_sujet.sujet_label">Titre :</label>
+                <input type="text" id="titre" name="titre" maxlength="200" data-langue="nouveau_sujet.sujet_ph" placeholder="Titre de votre sujet" value="{{ titre }}" required/>
             </p>
             <p>
-                <label for="topic">Topic :</label>
+                <label for="topic" data-langue="nouveau_sujet.topic_label">Topic :</label>
                 <select id="topic" name="topic" required>
-                    <option value="">Choisissez un topic</option>
+                    <option value="" data-langue="nouveau_sujet.topic_defaut">Choisissez un topic</option>
 
                     {% for topic in topics %}
                         <option value="{{ topic.id }}" {% if topic.id|stringformat:"s" == topic_id %}selected{% endif %}>
@@ -31,11 +30,11 @@
                 </select>
             </p>
             <p>
-                <label for="texte">Votre message :</label>
-                <textarea id="texte" name="texte" rows="12" cols="35" placeholder="Votre message" required>{{ texte }}</textarea>
+                <label for="texte" data-langue="nouveau_sujet.message_label">Votre message :</label>
+                <textarea id="texte" name="texte" rows="12" cols="35" data-langue="nouveau_sujet.message_ph" placeholder="Votre message" required>{{ texte }}</textarea>
             </p>
             <p>
-                <input type="submit" name="envoie" value="Publier" />
+                <input type="submit" name="envoie" data-langue="nouveau_sujet.publier" value="Publier" />
             </p>
         </form>
     </div>
