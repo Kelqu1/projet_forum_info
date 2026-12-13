@@ -1,0 +1,43 @@
+
+{% extends "posts/base.html" %}
+
+{% block title %}Créer un sujet{% endblock %}
+
+{% block content %}
+<section id="formulaire_contact">
+    <div id="bloc_formulaire_contact">
+
+        <h1>Créer un nouveau sujet :</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            {% if erreur %}
+                <p class="erreur">{{ erreur }}</p>
+            {% endif %}
+            <p>
+                <label for="titre">Titre :</label>
+                <input type="text" id="titre" name="titre" maxlength="200" placeholder="Titre de votre sujet" value="{{ titre }}" required/>
+            </p>
+            <p>
+                <label for="topic">Topic :</label>
+                <select id="topic" name="topic" required>
+                    <option value="">Choisissez un topic</option>
+
+                    {% for topic in topics %}
+                        <option value="{{ topic.id }}" {% if topic.id|stringformat:"s" == topic_id %}selected{% endif %}>
+                            {{ topic.nom_topic }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </p>
+            <p>
+                <label for="texte">Votre message :</label>
+                <textarea id="texte" name="texte" rows="12" cols="35" placeholder="Votre message" required>{{ texte }}</textarea>
+            </p>
+            <p>
+                <input type="submit" name="envoie" value="Publier" />
+            </p>
+        </form>
+    </div>
+</section>
+{% endblock %}
