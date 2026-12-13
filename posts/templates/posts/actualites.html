@@ -1,0 +1,86 @@
+{% extends "posts/base.html" %}
+
+{% load static %}
+
+{% block content %}
+<section id="contenu">
+    <div class="forum_topic">
+        <h1 class="topic-titre">Actualités du site</h1>
+        <p class="maj-intro">Ce qui a changé sur le forum, de la première ligne de code à aujourd'hui.</p>
+
+        <article class="maj-carte">
+            <h2><time datetime="2026-12-13">13 décembre</time> · Les posts ont enfin leur page</h2>
+            <ul>
+                <li><span class="maj-tag nouveau">Nouveau</span> Chaque post a désormais sa propre page : clique sur un sujet depuis l'accueil pour le lire en entier.</li>
+                <li><span class="maj-tag nouveau">Nouveau</span> Une page « plan du site » pour ne plus jamais se perdre.</li>
+                <li><span class="maj-tag amelio">Amélioré</span> Le site a un vrai titre, et les adresses des profils utilisent votre pseudo (<code>/profil/votre-pseudo/</code>) : elles sont lisibles et faciles à partager.</li>
+                <li><span class="maj-tag amelio">Amélioré</span> Nouveau style pour les boutons et retouches sur la page de profil.</li>
+                <li><span class="maj-tag fix">Correctif</span> La page de décoration du profil est corrigée.</li>
+            </ul>
+        </article>
+
+        <article class="maj-carte">
+            <h2><time datetime="2026-12-12">12 décembre</time> · Le forum devient vivant (et bilingue)</h2>
+            <ul>
+                <li><span class="maj-tag nouveau">Nouveau</span> Les posts de l'accueil viennent maintenant de la base de données : publiez, ils apparaissent.</li>
+                <li><span class="maj-tag nouveau">Nouveau</span> Le site parle français et anglais, avec un sélecteur de langue dans l'en-tête.</li>
+                <li><span class="maj-tag nouveau">Nouveau</span> Vous pouvez changer votre mot de passe et votre e-mail depuis la page de modification du profil.</li>
+                <li><span class="maj-tag nouveau">Nouveau</span> La page de décoration est fonctionnelle : à vous les couleurs de votre profil.</li>
+                <li><span class="maj-tag nouveau">Nouveau</span> Premiers boutons pour remonter en haut et descendre en bas de la page.</li>
+                <li><span class="maj-tag nouveau">Secret</span> Une petite surprise s'est glissée dans le site. Une célèbre suite de touches du clavier pourrait bien la déclencher…</li>
+            </ul>
+        </article>
+
+        <article class="maj-carte">
+            <h2><time datetime="2026-12-10">10 décembre</time> · Se connecter pour de vrai</h2>
+            <ul>
+                <li><span class="maj-tag nouveau">Nouveau</span> Le système de connexion est en place : le site vous reconnaît d'une page à l'autre.</li>
+                <li><span class="maj-tag nouveau">Nouveau</span> La page de profil affiche vos informations, avec un accès direct à la modification pour votre propre compte.</li>
+            </ul>
+        </article>
+
+        <article class="maj-carte">
+            <h2><time datetime="2026-12-09">9 décembre</time> · Des fondations solides</h2>
+            <ul>
+                <li><span class="maj-tag nouveau">Nouveau</span> Mise en place des modèles de données : utilisateurs, topics, posts et commentaires.</li>
+                <li><span class="maj-tag nouveau">Nouveau</span> Une interface d'administration pour gérer le contenu du forum.</li>
+                <li><span class="maj-tag amelio">Amélioré</span> Une base commune à toutes les pages, un pied de page unifié, et les pages RGPD et mentions légales.</li>
+            </ul>
+        </article>
+
+        <article class="maj-carte">
+            <h2><time datetime="2026-12-08">8 décembre</time> · Un tournant : place à Django</h2>
+            <ul>
+                <li><span class="maj-tag amelio">Amélioré</span> Le projet est reconstruit sur Django, ce qui permet toutes les fonctionnalités dynamiques qui ont suivi.</li>
+                <li><span class="maj-tag nouveau">Nouveau</span> Un formulaire de contact pour écrire à l'équipe.</li>
+                <li><span class="maj-tag nouveau">Nouveau</span> Le site se parcourt entièrement au clavier, sans souris.</li>
+                <li><span class="maj-tag nouveau">Nouveau</span> Les premières options pour personnaliser son profil.</li>
+            </ul>
+        </article>
+
+        <article class="maj-carte">
+            <h2><time datetime="2026-12-07">7 décembre</time> · Mode clair, mode sombre</h2>
+            <ul>
+                <li><span class="maj-tag nouveau">Nouveau</span> Le thème sombre et clair, avec un interrupteur dans l'en-tête, optimisé avec jQuery.</li>
+                <li><span class="maj-tag nouveau">Nouveau</span> Un bouton de déconnexion et les premières briques de la page de profil.</li>
+                <li><span class="maj-tag nouveau">Nouveau</span> La page de modification du profil.</li>
+            </ul>
+        </article>
+
+        <article class="maj-carte">
+            <h2><time datetime="2026-12-01">1er au 6 décembre</time> · Rejoindre le forum</h2>
+            <ul>
+                <li><span class="maj-tag nouveau">Nouveau</span> Les pages de création de compte et de connexion voient le jour.</li>
+                <li><span class="maj-tag fix">Correctif</span> Après quelques ajustements, s'inscrire puis se connecter fonctionne.</li>
+            </ul>
+        </article>
+
+        <article class="maj-carte">
+            <h2><time datetime="2026-11-30">30 novembre</time> · Tout commence ici</h2>
+            <ul>
+                <li><span class="maj-tag nouveau">Nouveau</span> Première version du forum : un prototype, et le point de départ de tout le reste.</li>
+            </ul>
+        </article>
+    </div>
+</section>
+{% endblock %}

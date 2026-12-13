@@ -103,15 +103,6 @@ def profil(request, pseudo):
         'est_proprio': est_proprio,
     })
 
-def rgpd(request):
-    return render(request, 'posts/rgpd.html')
-
-def mentions_legales(request):
-    return render(request, 'posts/mentions_legales.html')
-
-def plan_du_site(request):
-    return render(request, 'posts/plan_du_site.html')
-
 def inscription(request):
     if request.method == "POST":
         pseudo = request.POST.get("pseudo", "").strip()
@@ -164,3 +155,14 @@ def inscription(request):
 
     return render(request, "posts/creation.html")
 
+def rgpd(request):
+    return render(request, 'posts/rgpd.html')
+
+def mentions_legales(request):
+    return render(request, 'posts/mentions_legales.html')
+
+def plan_du_site(request):
+    return render(request, 'posts/plan_du_site.html')
+
+def actualite(request):
+    return render(request, 'posts/actualite.html')
