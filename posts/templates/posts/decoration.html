@@ -1,10 +1,8 @@
 {% extends "posts/base.html" %}
 
-{% block title %}Page d'accueil{% endblock %}
-
 {% block content %}
 <div id="conteneur_personnalisation">
-    <a href="{% url 'profil' utilisateur_connecte.id %}" id="lien_retour">&larr; <span data-langue="theme.retour_profil">Le profil</span></a>
+    <a href="{% url 'profil' utilisateur_connecte.pseudo %}" id="lien_retour">&larr; <span data-langue="theme.retour_profil">Le profil</span></a>
 
     <div class="centre">
         <button type="button" id="sauvegarder_theme" data-langue="theme.sauvegarder">Sauvegarder le thème</button>

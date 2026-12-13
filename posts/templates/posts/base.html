@@ -3,7 +3,7 @@
 <html lang="fr">
     <head>
         <meta charset="utf-8" />
-        <title>{% block title %}Forum{% endblock %}</title>
+        <title>HUJILA</title>
         <script>
             document.documentElement.classList.add('no-transition');
             if (sessionStorage.getItem('konamiMode') === 'active') {
@@ -37,22 +37,23 @@
             </select>
 
             {% if utilisateur_connecte %}
-            <a id="pfp" href="{% url 'profil' utilisateur_connecte.id %}">{{ utilisateur_connecte.pseudo }}
+            <a id="pfp" href="{% url 'profil' utilisateur_connecte.pseudo %}">
                 <img src="{% static utilisateur_connecte.pdp %}" alt="pdp">
+                {{ utilisateur_connecte.pseudo }}
             </a>
             <form method="POST" action="{% url 'logout' %}">
                 {% csrf_token %}
                 <button type="submit" id="btn-deconnexion">⏻</button>
             </form>
             <nav>
-                <a href="#" data-langue="nav.discussions">Discussions</a>
+                <a href="{% url 'index' %}" data-langue="nav.discussions">Page d'acceuil</a>
                 <a href="#" data-langue="nav.actualites">Actualités</a>
                 <a href="{% url 'contact' %}" data-langue="nav.contact">Contact</a>
             </nav>
 
             {% else %}
             <nav>
-                <a href="#" data-langue="nav.discussions">Discussions</a>
+                <a href="{% url 'index' %}" data-langue="nav.discussions">Page d'acceuil</a>
                 <a href="#" data-langue="nav.actualites">Actualités</a>
                 <a href="{% url 'contact' %}" data-langue="nav.contact">Contact</a>
                 <a href="{% url 'creation' %}" data-langue="nav.inscription">Créer un compte</a>
