@@ -1357,3 +1357,64 @@ body.darkmode .post-infos {
     object-fit: cover;
     border-radius: 50%;
 }
+
+html.konami-mode.darkmode .plan-categorie {
+    background-color: #121521;
+    border-color: #ff007f;
+    box-shadow: 0 0 12px rgba(255, 0, 127, 0.25);
+}
+
+html.konami-mode.darkmode .plan-categorie h2 {
+    color: #00ffcc;
+    text-shadow: 0 0 5px rgba(0, 255, 204, 0.5);
+}
+
+html.konami-mode.darkmode .plan-categorie a,
+html.konami-mode.darkmode .plan-categorie .plan-bouton {
+    background-color: #1a1f35;
+    color: #ff007f;
+    border: 1px solid rgba(0, 255, 204, 0.3);
+    text-shadow: none;
+}
+
+html.konami-mode.darkmode .plan-categorie a:hover,
+html.konami-mode.darkmode .plan-categorie .plan-bouton:hover {
+    background-color: #ff007f;
+    color: #ffffff;
+    border-color: #ff007f;
+    box-shadow: 0 0 10px rgba(255, 0, 127, 0.6);
+}
+
+html.konami-mode.darkmode .plan-categorie [aria-current="page"] {
+    border-left: 4px solid #00ffcc;
+}
+
+html.konami-mode.lightmode .plan-categorie {
+    background-color: #306230;
+    border: 3px solid #0f380f;
+    box-shadow: none;
+}
+
+html.konami-mode.lightmode .plan-categorie h2 {
+    color: #9bbc0f;
+    text-shadow: none;
+}
+
+html.konami-mode.lightmode .plan-categorie a,
+html.konami-mode.lightmode .plan-categorie .plan-bouton {
+    background-color: #8bac0f;
+    color: #0f380f;
+    border: 2px solid #0f380f;
+    text-decoration: none;
+    text-shadow: none;
+}
+
+html.konami-mode.lightmode .plan-categorie a:hover,
+html.konami-mode.lightmode .plan-categorie .plan-bouton:hover {
+    background-color: #0f380f;
+    color: #9bbc0f;
+}
+
+html.konami-mode.lightmode .plan-categorie [aria-current="page"] {
+    border-left: 6px solid #0f380f;
+}
